@@ -166,7 +166,56 @@ background:#FBF9F4;color:#1B1C19;font-family:"Commissioner",sans-serif}
 .bd-legacy .evidence{grid-template-columns:1fr}.bd-legacy .ev-row{grid-template-columns:1.4fr .8fr .8fr 1.6fr}@media(max-width:760px){.bd-legacy .ev-row{grid-template-columns:1fr 1fr}.bd-legacy .ev-row.head{display:none}}
 .bd-screen[hidden]{display:none!important}
 #bd-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));margin-bottom:18px;z-index:60;max-width:min(92vw,640px)}
-</style></head><body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+</style><style>
+.sv-h1{font-family:"Poppins",sans-serif;font-size:clamp(28px,4vw,40px);line-height:1.15;font-weight:600;letter-spacing:-.02em;color:#1B1C19}
+.sv-h2{font-family:"Poppins",sans-serif;font-size:22px;line-height:1.25;font-weight:600;color:#1B1C19;margin-top:8px}
+.sv-h3{font-family:"Poppins",sans-serif;font-size:16px;font-weight:600;color:#1B1C19}
+.sv-p{color:#494551;font-size:15px;line-height:1.65;max-width:72ch}
+.sv-card{background:#FFFFFF;border:1px solid #CAC4D3;border-radius:16px;padding:22px}
+.sv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.sv-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:#3E2282;color:#fff;font-weight:600;font-size:14px;border:1px solid #3E2282;cursor:pointer;text-decoration:none;min-height:44px}
+.sv-btn:hover{background:#553C9A}
+.sv-btn2{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:#fff;color:#1B1C19;font-weight:600;font-size:14px;border:1px solid #CAC4D3;cursor:pointer;text-decoration:none;min-height:44px}
+.sv-btn2:hover{background:#F5F3EE;border-color:#553C9A}
+.sv-btn-danger{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border-radius:999px;background:#fff;color:#BA1A1A;font-weight:600;font-size:14px;border:1px solid #BA1A1A;cursor:pointer;min-height:44px}
+.sv-input{width:100%;padding:11px 14px;border-radius:12px;border:1px solid #CAC4D3;background:#F5F3EE;color:#1B1C19;font-size:15px;min-height:46px}
+.sv-input:focus{outline:2px solid #553C9A;outline-offset:1px;background:#fff}
+.sv-label{display:block;font-size:13px;font-weight:600;color:#494551;margin:14px 0 5px}
+.sv-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:999px;background:#E8DDFF;color:#3E2282;font-size:12px;font-weight:700}
+.sv-chip.grey{background:#F0EEE9;color:#494551;border:1px solid #CAC4D3}
+.sv-chip.green{background:#E2F2E8;color:#1B7A43}
+.sv-chip.amber{background:#FBF0D9;color:#9A6700}
+.sv-note{background:#FBF0D9;border:1px solid #EFB369;border-radius:12px;padding:13px 16px;color:#4F3000;font-size:14px;line-height:1.6}
+.sv-ok{background:#E2F2E8;border:1px solid #1B7A43;border-radius:12px;padding:13px 16px;color:#1B7A43;font-size:14px;line-height:1.6}
+.sv-err{background:#FFDAD6;border:1px solid #BA1A1A;border-radius:12px;padding:13px 16px;color:#93000A;font-size:14px;line-height:1.6}
+.sv-hero{background:linear-gradient(135deg,#251C33,#553C9A 55%,#5C75B8);border-radius:24px;padding:34px 28px;color:#fff}
+.sv-hero .sv-h1{color:#fff}.sv-hero .sv-p{color:#E8DDFF}
+.sv-faq{border:1px solid #CAC4D3;border-radius:14px;background:#fff;padding:4px 18px}
+.sv-faq summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px;color:#1B1C19}
+.sv-faq p{color:#494551;font-size:14.5px;line-height:1.65;padding-bottom:16px}
+.sv-list{color:#494551;font-size:15px;line-height:1.7;padding-left:20px;list-style:disc}
+.sv-link{color:#3E2282;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.sv-navgroup{font-size:12px;font-weight:700;color:#494551;padding:0 10px 4px}
+.sv-navlink{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;color:#1B1C19;font-size:14px;font-weight:500;text-decoration:none;min-height:40px}
+.sv-navlink:hover{background:#F0EEE9}
+.sv-navlink.on{background:#DED1FE;color:#3E2282;font-weight:700}
+.sv-navlink .material-symbols-outlined{font-size:20px;color:#494551}
+.sv-navlink.on .material-symbols-outlined{color:#3E2282}
+.sv-footlink{color:#CAC4D3;font-size:13.5px;text-decoration:none;display:block;padding:4px 0}
+.sv-footlink:hover{color:#fff;text-decoration:underline}
+.sv-toggle{position:relative;width:52px;height:30px;flex:none}
+.sv-toggle input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+.sv-toggle i{position:absolute;inset:0;background:#CAC4D3;border-radius:999px;transition:background .15s}
+.sv-toggle i:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.sv-toggle input:checked+i{background:#553C9A}
+.sv-toggle input:checked+i:after{left:25px}
+.sv-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #EAE8E3}
+.sv-row:last-child{border-bottom:none}
+.sv-page[hidden]{display:none!important}
+.hidden{display:none}
+@media(max-width:1023px){#sv-sidebar{display:none}#sv-sidebar.fixed{display:flex;position:fixed;inset:0 auto 0 0;z-index:40;background:#F5F3EE;overflow-y:auto}}
+</style>
+</head><body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
 <div class="bd-screen" data-screen="dashboard">  <!-- Top Announcement Bar (matching approved visual design) -->
   <div class="bg-plum-bar text-light-on-primary px-4 py-2 flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center gap-2 mx-auto sm:mx-0">
@@ -2823,7 +2872,598 @@ background:#FBF9F4;color:#1B1C19;font-family:"Commissioner",sans-serif}
       <div class="pw-out" id="launchOut" aria-live="polite"></div>
     </section>
 
-<footer>Sayvumi — exact-name web search found no company/product using this name (similar names Sayvia and Vumi exist); trademark/domain not yet verified (nothing purchased). Say it once. Hear it in every language. Built on licence-clean open models + Sayvumi original algorithms. No paid APIs, no accounts, no uploads.</footer></div></main></div></div>
+<footer>Sayvumi — exact-name web search found no company/product using this name (similar names Sayvia and Vumi exist); trademark/domain not yet verified (nothing purchased). Say it once. Hear it in every language. Built on licence-clean open models + Sayvumi original algorithms. No paid APIs, no mandatory accounts, no uploads in guest mode.</footer></div></main></div></div>
+<div class="bd-screen" data-screen="site" hidden>
+  <div class="bg-plum-bar text-light-on-primary px-4 py-2 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2 mx-auto sm:mx-0">
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-lavender-pill text-light-primary font-label text-label-sm">100% Free Core</span>
+      <span class="font-body text-body-md text-light-on-primary">Local-first AI localization studio. No paid APIs, no mandatory registration.</span>
+    </div>
+    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border border-light-outline text-lavender-pill font-label text-label-sm mx-auto sm:mx-0">
+      <span class="w-2 h-2 rounded-full bg-success inline-block"></span><span id="sv-mode-pill">Local mode — database not connected yet</span>
+    </span>
+  </div>
+  <header class="bg-light-surface-container-lowest border-b border-light-outline-variant px-4 lg:px-6 py-3 flex items-center justify-between gap-4 sticky top-0 z-30">
+    <div class="flex items-center gap-3">
+      <button id="sv-mobile-nav-btn" type="button" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low"><span class="material-symbols-outlined">menu</span></button>
+      <a href="#dashboard" data-goto="dashboard" class="flex items-center gap-2.5">
+        <span class="w-8 h-8 rounded bg-plum-bar text-lavender-pill inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-lg">graphic_eq</span></span>
+        <span class="font-headline text-title-lg text-light-on-surface tracking-tight">SAYVUMI</span>
+      </a>
+      <span class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant font-label text-label-sm">sayvumi.cyou</span>
+    </div>
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a href="#login" data-goto="login" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">login</span><span>Sign in</span></a>
+      <a href="#signup" data-goto="signup" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container font-label text-label-lg"><span class="material-symbols-outlined text-title-md" aria-hidden="true">person_add</span><span class="hidden sm:inline">Sign up free</span><span class="sm:hidden">Sign up</span></a>
+    </div>
+  </header>
+  <div class="flex flex-1">
+    <aside id="sv-sidebar" class="w-60 shrink-0 hidden lg:flex flex-col border-r border-light-outline-variant bg-light-surface-container-low p-4 gap-5 overflow-y-auto">
+      <nav id="sv-sidenav" class="flex flex-col gap-5" aria-label="Sayvumi pages"></nav>
+    </aside>
+    <main class="flex-1 min-w-0 px-4 lg:px-8 py-8 pb-16">
+      <div class="max-w-5xl mx-auto flex flex-col gap-6" id="sv-pages">
+<section class="sv-page" id="page-about" hidden>
+ <div class="sv-hero"><span class="sv-chip">About Sayvumi</span>
+  <h1 class="sv-h1" style="margin:14px 0 10px">Say it once. Hear it in every language.</h1>
+  <p class="sv-p">Sayvumi is a free, local-first AI localization studio. Dub videos, translate subtitles, generate voices and transcribe audio — in your browser or on your own Windows GPU — without paid APIs and without mandatory registration.</p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><a class="sv-btn" href="#studio" data-goto="studio" style="background:#E8DDFF;color:#3E2282;border-color:#E8DDFF">Open Dubbing Studio</a><a class="sv-btn2" href="#features" data-goto="features">See features</a></div></div>
+ <div class="sv-grid">
+  <div class="sv-card"><h3 class="sv-h3">Why Sayvumi exists</h3><p class="sv-p">Dubbing tools usually lock creators behind subscriptions and per-minute credits. Sayvumi is built the other way: open, licence-clean models running on your own device, so the core stays free and your media stays yours.</p></div>
+  <div class="sv-card"><h3 class="sv-h3">Hindi &amp; Hinglish first</h3><p class="sv-p">Most tools treat Hindi as an afterthought. Sayvumi prioritises Hindi and Hinglish — script handling, pronunciation and natural delivery — while covering 52 languages in the registry.</p></div>
+  <div class="sv-card"><h3 class="sv-h3">Honest status</h3><p class="sv-p">Sayvumi is in active development. Voice quality is still improving and some languages are translation-only today. Every page here states real limits — no fake claims, no invented numbers.</p></div>
+ </div>
+ <div class="sv-card"><h2 class="sv-h2">What you can do today</h2>
+  <ul class="sv-list"><li>Dub video and audio with translated, timed voice segments</li><li>Translate subtitles (SRT/VTT/ASS) with bilingual options</li><li>Generate downloadable voice audio from text</li><li>Transcribe speech and export transcripts, subtitles and project files</li><li>Work fully as a guest — an account is optional, for sync later</li></ul>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><a class="sv-btn" href="#signup" data-goto="signup">Create free account</a><a class="sv-btn2" href="#support" data-goto="support">Talk to support</a><a class="sv-btn2" href="#press" data-goto="press">Press kit</a></div></div>
+</section>
+
+<section class="sv-page" id="page-features" hidden>
+ <span class="sv-chip">Features</span><h1 class="sv-h1" style="margin:12px 0">Everything in one studio</h1>
+ <p class="sv-p">Each tool works on its own — no forced pipeline. Import media once, then dub, subtitle, voice or transcribe as needed.</p>
+ <div class="sv-grid" id="sv-feature-grid"></div>
+ <div class="sv-note"><b>Honest limits:</b> browser rendering caps video at a 1280px long edge; full-resolution renders use the local Windows GPU engine. Some languages are translation-only until a good free voice exists for them. See <a class="sv-link" href="#languages" data-goto="languages">Languages</a> for per-language status.</div>
+</section>
+
+<section class="sv-page" id="page-how" hidden>
+ <span class="sv-chip">How it works</span><h1 class="sv-h1" style="margin:12px 0">From one video to every language</h1>
+ <div class="sv-grid">
+  <div class="sv-card"><span class="sv-chip">Step 1</span><h3 class="sv-h3" style="margin:10px 0 6px">Import</h3><p class="sv-p">Drop a video, audio file or subtitle file (MP4, MOV, MKV, WebM, MP3, WAV, SRT, VTT and more), or paste text. Files are processed on your device.</p></div>
+  <div class="sv-card"><span class="sv-chip">Step 2</span><h3 class="sv-h3" style="margin:10px 0 6px">Transcribe &amp; translate</h3><p class="sv-p">Speech becomes timed segments. Translate into your target language and edit any line before voicing — you stay in control of wording.</p></div>
+  <div class="sv-card"><span class="sv-chip">Step 3</span><h3 class="sv-h3" style="margin:10px 0 6px">Voice</h3><p class="sv-p">Generate a voice take per segment, regenerate until it sounds right, and keep background music and effects where separation is available.</p></div>
+  <div class="sv-card"><span class="sv-chip">Step 4</span><h3 class="sv-h3" style="margin:10px 0 6px">Export</h3><p class="sv-p">Download dubbed MP4, clean voice MP3/WAV, subtitles, transcripts or a full project ZIP — ready for YouTube, Reels, courses or podcasts.</p></div>
+ </div>
+ <div class="sv-card"><h2 class="sv-h2">Try it now — no account needed</h2><p class="sv-p">Guest mode is the full core studio. Create an account later only if you want cloud sync across devices.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><a class="sv-btn" href="#studio" data-goto="studio">Open Dubbing Studio</a><a class="sv-btn2" href="#tools" data-goto="tools">Browse tools</a></div></div>
+</section>
+
+<section class="sv-page" id="page-usecases" hidden>
+ <span class="sv-chip">Use cases</span><h1 class="sv-h1" style="margin:12px 0">Who Sayvumi is for</h1>
+ <div class="sv-grid">
+  <div class="sv-card"><h3 class="sv-h3">Creators</h3><p class="sv-p">Dub YouTube videos, Shorts, Reels and TikToks into Hindi, Hinglish and regional languages to reach viewers who would never find the original.</p></div>
+  <div class="sv-card"><h3 class="sv-h3">Education</h3><p class="sv-p">Localize course modules with translated voice and bilingual subtitles, so students learn in the language they think in.</p></div>
+  <div class="sv-card"><h3 class="sv-h3">Business</h3><p class="sv-p">Ads, product demos, training and presentations in every market's language — without per-minute dubbing bills.</p></div>
+  <div class="sv-card"><h3 class="sv-h3">Gaming</h3><p class="sv-p">Patch notes, trailers and gameplay commentary dubbed with energetic delivery styles for regional gaming audiences.</p></div>
+  <div class="sv-card"><h3 class="sv-h3">Podcasts &amp; audio</h3><p class="sv-p">Turn one podcast episode into many language editions, with transcripts for search and accessibility.</p></div>
+  <div class="sv-card"><h3 class="sv-h3">Film &amp; media</h3><p class="sv-p">Prepare dubbed cuts and subtitle packages locally, keeping unreleased media off third-party servers.</p></div>
+ </div>
+ <a class="sv-btn" href="#studio" data-goto="studio">Start dubbing free</a>
+</section>
+
+<section class="sv-page" id="page-tools" hidden>
+ <span class="sv-chip">Tools</span><h1 class="sv-h1" style="margin:12px 0">Free localization tools</h1>
+ <div class="sv-grid">
+  <div class="sv-card" id="tool-dubbing"><h3 class="sv-h3">AI Dubbing</h3><p class="sv-p">Translate and re-voice video or audio segment by segment, with timing control and background-audio preservation.</p><p style="margin-top:12px"><a class="sv-btn" href="#studio" data-goto="studio">Open AI Dubbing</a></p></div>
+  <div class="sv-card" id="tool-subtitles"><h3 class="sv-h3">Subtitle Translator</h3><p class="sv-p">Import SRT/VTT/ASS, translate cues, style captions and export bilingual or karaoke subtitles.</p><p style="margin-top:12px"><a class="sv-btn" href="#export" data-goto="export">Open Subtitle Translator</a></p></div>
+  <div class="sv-card" id="tool-voice"><h3 class="sv-h3">Voice Generator</h3><p class="sv-p">Type or paste Hindi, Hinglish or English text and generate a downloadable voice take.</p><p style="margin-top:12px"><a class="sv-btn" href="#dashboard" data-goto="dashboard">Open Voice Generator</a></p></div>
+  <div class="sv-card" id="tool-transcription"><h3 class="sv-h3">Transcription</h3><p class="sv-p">Speech-to-text with timestamps, speaker labels and one-click transcript/subtitle export.</p><p style="margin-top:12px"><a class="sv-btn" href="#studio" data-goto="studio">Open Transcription</a></p></div>
+ </div>
+ <div class="sv-note">All four tools run in guest mode. Heavy jobs run best in the <a class="sv-link" href="#download" data-goto="download">Windows GPU engine</a>.</div>
+</section>
+
+<section class="sv-page" id="page-pricing" hidden>
+ <span class="sv-chip green">Pricing</span><h1 class="sv-h1" style="margin:12px 0">Free. Not freemium.</h1>
+ <div class="sv-grid">
+  <div class="sv-card" style="border:2px solid #553C9A"><span class="sv-chip">Guest — ₹0 forever</span><h2 class="sv-h2">Full core studio</h2>
+   <ul class="sv-list"><li>Dubbing, subtitles, voice generation, transcription</li><li>52-language registry, 47 voices</li><li>Exports: MP4, MP3/WAV, SRT/VTT, transcripts, project ZIP</li><li>No account, no card, no per-minute credits</li></ul>
+   <p style="margin-top:14px"><a class="sv-btn" href="#studio" data-goto="studio">Start free</a></p></div>
+  <div class="sv-card"><span class="sv-chip grey">Account — ₹0</span><h2 class="sv-h2">Sync &amp; safety</h2>
+   <ul class="sv-list"><li>Projects and settings synced when database is connected</li><li>Data export and deletion controls</li><li>Invite friends, manage profile and security</li></ul>
+   <p style="margin-top:14px"><a class="sv-btn2" href="#signup" data-goto="signup">Create free account</a></p></div>
+ </div>
+ <div class="sv-card"><h2 class="sv-h2">Honest limits of free</h2>
+  <ul class="sv-list"><li>Processing runs on your device — speed depends on your browser/GPU, not a paid cloud queue.</li>
+  <li>Browser video render caps at 1280px long edge; higher resolutions need the local Windows engine.</li>
+  <li>Some languages are translation-only until a quality free voice is available.</li>
+  <li>Cloud sync storage will follow the free database tier; local projects are unlimited on your device.</li></ul>
+  <p class="sv-p">There is no paid plan and no plan to lock the core behind one. If that ever changes, existing free core features stay free.</p></div>
+</section>
+
+<section class="sv-page" id="page-languages" hidden>
+ <span class="sv-chip">Languages</span><h1 class="sv-h1" style="margin:12px 0">52 languages, honest status</h1>
+ <p class="sv-p">Sayvumi's registry covers 52 languages. Voice coverage today: <b>47 voices ready</b>, with a small number partial or pending — those languages still translate and subtitle fully. Hindi and Hinglish get first priority for quality work.</p>
+ <div class="sv-card"><h2 class="sv-h2">In the registry</h2><div id="sv-lang-grid" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"></div>
+ <p class="sv-p" style="margin-top:14px">Exact per-language voice status lives in the studio's Language Center and Voice Registry, updated as voices pass quality checks.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button type="button" class="sv-btn" data-legacy="globalHub">Open Language Center</button><button type="button" class="sv-btn2" data-legacy="voiceRegistry">Voice Registry 47/3/2</button></div></div>
+</section>
+
+<section class="sv-page" id="page-voices" hidden>
+ <span class="sv-chip">Voices</span><h1 class="sv-h1" style="margin:12px 0">Voice library preview</h1>
+ <p class="sv-p">47 voices are registered for dubbing. Preview below uses your device's built-in speech voice to read a sample line — studio voices themselves are generated per segment in the Dubbing Studio, where you can regenerate takes until they sound right.</p>
+ <div class="sv-card"><label class="sv-label" for="sv-voice-sample">Sample line</label>
+  <input class="sv-input" id="sv-voice-sample" type="text" value="Namaste! Sayvumi mein aapka swagat hai. Say it once, hear it in every language.">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+   <button type="button" class="sv-btn" id="sv-voice-play">Play preview</button>
+   <button type="button" class="sv-btn2" id="sv-voice-stop">Stop</button>
+   <a class="sv-btn2" href="#studio" data-goto="studio">Generate real voice in Studio</a></div>
+  <p class="sv-p" id="sv-voice-status" style="margin-top:12px" aria-live="polite"></p></div>
+ <div class="sv-note"><b>Voice cloning is consent-only.</b> You may only clone a voice you own or have explicit permission to use. See the <a class="sv-link" href="#aidisclosure" data-goto="aidisclosure">AI disclosure &amp; voice consent policy</a>.</div>
+</section>
+<section class="sv-page" id="page-login" hidden>
+ <div style="max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
+ <div style="text-align:center"><span class="sv-chip">Welcome back</span><h1 class="sv-h1" style="margin:12px 0 6px">Sign in to Sayvumi</h1>
+ <p class="sv-p" style="margin:0 auto">Accounts are optional — the full studio works as a guest. Sign in only for sync across devices.</p></div>
+ <div class="sv-note" data-sv-dbnote><b>Database not connected yet — local mode.</b> Sign-in activates when the owner connects the free database. Until then, continue as guest; nothing is lost.</div>
+ <form class="sv-card" id="sv-login-form" novalidate>
+  <label class="sv-label" for="sv-login-email">Email</label>
+  <input class="sv-input" id="sv-login-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+  <label class="sv-label" for="sv-login-pass">Password</label>
+  <input class="sv-input" id="sv-login-pass" type="password" autocomplete="current-password" placeholder="Your password" required>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px">
+   <label style="display:flex;gap:8px;align-items:center;font-size:14px;color:#494551"><input type="checkbox" id="sv-login-remember" style="width:18px;height:18px"> Remember me</label>
+   <a class="sv-link" href="#forgot" data-goto="forgot">Forgot password?</a></div>
+  <p class="sv-err" id="sv-login-msg" hidden style="margin-top:14px" aria-live="polite"></p>
+  <button class="sv-btn" type="submit" style="width:100%;justify-content:center;margin-top:16px">Sign in</button>
+  <button class="sv-btn2" type="button" id="sv-login-google" style="width:100%;justify-content:center;margin-top:10px">Continue with Google</button>
+  <button class="sv-btn2" type="button" data-sv-guest style="width:100%;justify-content:center;margin-top:10px">Continue as guest — full studio, no account</button>
+  <p class="sv-p" style="text-align:center;margin-top:16px">New to Sayvumi? <a class="sv-link" href="#signup" data-goto="signup">Create free account</a></p>
+ </form></div>
+</section>
+
+<section class="sv-page" id="page-signup" hidden>
+ <div style="max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
+ <div style="text-align:center"><span class="sv-chip green">Free forever</span><h1 class="sv-h1" style="margin:12px 0 6px">Create your account</h1>
+ <p class="sv-p" style="margin:0 auto">For project sync and data controls. The studio itself never requires an account.</p></div>
+ <div class="sv-note" data-sv-dbnote><b>Database not connected yet — local mode.</b> Your name and email are saved on this device only; your password is never stored locally. Cloud account activates when the database is connected.</div>
+ <form class="sv-card" id="sv-signup-form" novalidate>
+  <label class="sv-label" for="sv-signup-name">Your name</label>
+  <input class="sv-input" id="sv-signup-name" type="text" autocomplete="name" placeholder="e.g. Shivam" required>
+  <label class="sv-label" for="sv-signup-email">Email</label>
+  <input class="sv-input" id="sv-signup-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+  <label class="sv-label" for="sv-signup-pass">Password</label>
+  <input class="sv-input" id="sv-signup-pass" type="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+  <label class="sv-label" for="sv-signup-pass2">Confirm password</label>
+  <input class="sv-input" id="sv-signup-pass2" type="password" autocomplete="new-password" placeholder="Repeat password" required>
+  <label style="display:flex;gap:9px;align-items:flex-start;font-size:14px;color:#494551;margin-top:16px;line-height:1.5"><input type="checkbox" id="sv-signup-agree" style="width:18px;height:18px;margin-top:2px"> <span>I agree to the <a class="sv-link" href="#terms" data-goto="terms">Terms</a> and <a class="sv-link" href="#privacy" data-goto="privacy">Privacy Policy</a>, and I will only clone voices I own or have consent to use.</span></label>
+  <p class="sv-err" id="sv-signup-msg" hidden style="margin-top:14px" aria-live="polite"></p>
+  <button class="sv-btn" type="submit" style="width:100%;justify-content:center;margin-top:16px">Create free account</button>
+  <button class="sv-btn2" type="button" data-sv-guest style="width:100%;justify-content:center;margin-top:10px">Skip — continue as guest</button>
+  <p class="sv-p" style="text-align:center;margin-top:16px">Already have an account? <a class="sv-link" href="#login" data-goto="login">Sign in</a></p>
+ </form></div>
+</section>
+
+<section class="sv-page" id="page-forgot" hidden>
+ <div style="max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
+ <div style="text-align:center"><span class="sv-chip">Password help</span><h1 class="sv-h1" style="margin:12px 0 6px">Forgot your password?</h1>
+ <p class="sv-p" style="margin:0 auto">Enter your account email and we will send a reset link.</p></div>
+ <div class="sv-note" data-sv-dbnote><b>Database not connected yet — local mode.</b> Reset emails start working when the database is connected. Guest mode needs no password at all.</div>
+ <form class="sv-card" id="sv-forgot-form" novalidate>
+  <label class="sv-label" for="sv-forgot-email">Email</label>
+  <input class="sv-input" id="sv-forgot-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+  <p id="sv-forgot-msg" hidden style="margin-top:14px" aria-live="polite"></p>
+  <button class="sv-btn" type="submit" style="width:100%;justify-content:center;margin-top:16px">Send reset link</button>
+  <p class="sv-p" style="text-align:center;margin-top:16px"><a class="sv-link" href="#login" data-goto="login">Back to sign in</a> · <a class="sv-link" href="#recovery" data-goto="recovery">Account recovery options</a></p>
+ </form></div>
+</section>
+
+<section class="sv-page" id="page-verify" hidden>
+ <div style="max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:16px">
+ <div style="text-align:center"><span class="sv-chip">Email verification</span><h1 class="sv-h1" style="margin:12px 0 6px">Verify your email</h1>
+ <p class="sv-p" style="margin:0 auto">After sign-up we email a verification link and a 6-digit code. Enter the code here, or just click the link in the email.</p></div>
+ <div class="sv-note" data-sv-dbnote><b>Database not connected yet — local mode.</b> Verification emails start when the database is connected. Your local profile works without it.</div>
+ <form class="sv-card" id="sv-verify-form" novalidate>
+  <label class="sv-label" for="sv-verify-email">Email</label>
+  <input class="sv-input" id="sv-verify-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+  <label class="sv-label" for="sv-verify-code">6-digit code</label>
+  <input class="sv-input" id="sv-verify-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456">
+  <p id="sv-verify-msg" hidden style="margin-top:14px" aria-live="polite"></p>
+  <button class="sv-btn" type="submit" style="width:100%;justify-content:center;margin-top:16px">Verify email</button>
+  <button class="sv-btn2" type="button" id="sv-verify-resend" style="width:100%;justify-content:center;margin-top:10px">Resend verification email</button>
+  <p class="sv-p" style="text-align:center;margin-top:16px">Wrong email? <a class="sv-link" href="#profile" data-goto="profile">Update it in Profile</a></p>
+ </form></div>
+</section>
+
+<section class="sv-page" id="page-invite" hidden>
+ <span class="sv-chip">Invite friends</span><h1 class="sv-h1" style="margin:12px 0">Invite creators to Sayvumi</h1>
+ <p class="sv-p">Sayvumi grows by word of mouth — no paid ads, no fake followers. Share the link with a creator who dubs, teaches or streams.</p>
+ <div class="sv-card"><label class="sv-label" for="sv-invite-link">Your invite link</label>
+  <div style="display:flex;gap:10px;flex-wrap:wrap"><input class="sv-input" id="sv-invite-link" type="text" readonly value="https://sayvumi.cyou/" style="flex:1;min-width:220px">
+  <button type="button" class="sv-btn" id="sv-invite-copy">Copy invite</button></div>
+  <label class="sv-label" for="sv-invite-msg">Message</label>
+  <textarea class="sv-input" id="sv-invite-msg" rows="3">Say it once, hear it in every language. Sayvumi dubs videos free — Hindi/Hinglish first, no account needed: https://sayvumi.cyou/</textarea>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+   <button type="button" class="sv-btn" id="sv-invite-share">Share…</button>
+   <a class="sv-btn2" id="sv-invite-wa" target="_blank" rel="noopener" href="https://wa.me/?text=Say%20it%20once%2C%20hear%20it%20in%20every%20language.%20Sayvumi%20dubs%20videos%20free%3A%20https%3A%2F%2Fsayvumi.cyou%2F">WhatsApp</a>
+   <a class="sv-btn2" id="sv-invite-tg" target="_blank" rel="noopener" href="https://t.me/share/url?url=https%3A%2F%2Fsayvumi.cyou%2F&amp;text=Sayvumi%20%E2%80%94%20free%20AI%20dubbing%2C%20Hindi%2FHinglish%20first">Telegram</a>
+   <a class="sv-btn2" id="sv-invite-x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=Say%20it%20once%2C%20hear%20it%20in%20every%20language.%20Free%20AI%20dubbing%20with%20Sayvumi%3A%20https%3A%2F%2Fsayvumi.cyou%2F">Post on X</a>
+   <a class="sv-btn2" id="sv-invite-mail" href="mailto:?subject=Try%20Sayvumi%20%E2%80%94%20free%20AI%20dubbing&amp;body=Say%20it%20once%2C%20hear%20it%20in%20every%20language.%0A%0ASayvumi%20dubs%20videos%20free%2C%20Hindi%2FHinglish%20first%2C%20no%20account%20needed%3A%20https%3A%2F%2Fsayvumi.cyou%2F">Email</a>
+  </div>
+  <p class="sv-p" id="sv-invite-status" style="margin-top:12px" aria-live="polite"></p></div>
+</section>
+
+<section class="sv-page" id="page-profile" hidden>
+ <span class="sv-chip">Account</span><h1 class="sv-h1" style="margin:12px 0">Profile &amp; settings</h1>
+ <div class="sv-card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+  <span id="sv-profile-avatar" style="width:64px;height:64px;border-radius:50%;background:#251C33;color:#E8DDFF;display:grid;place-items:center;font-family:Poppins,sans-serif;font-size:26px;font-weight:600">G</span>
+  <div style="flex:1;min-width:200px"><h2 class="sv-h2" id="sv-profile-name-view" style="margin:0">Guest</h2>
+  <p class="sv-p" id="sv-profile-email-view">Local mode — no account connected yet</p></div>
+  <span class="sv-chip amber" id="sv-profile-mode">Local mode</span></div>
+ <form class="sv-card" id="sv-profile-form">
+  <h2 class="sv-h2">Your details</h2>
+  <label class="sv-label" for="sv-profile-name">Name</label>
+  <input class="sv-input" id="sv-profile-name" type="text" autocomplete="name" placeholder="Your name">
+  <label class="sv-label" for="sv-profile-email">Email</label>
+  <input class="sv-input" id="sv-profile-email" type="email" autocomplete="email" placeholder="you@example.com">
+  <label class="sv-label" for="sv-profile-lang">Preferred language</label>
+  <select class="sv-input" id="sv-profile-lang"><option>Hindi</option><option>Hinglish</option><option>English</option><option>Tamil</option><option>Telugu</option><option>Bengali</option><option>Marathi</option><option>Urdu</option><option>Other</option></select>
+  <p id="sv-profile-msg" hidden style="margin-top:14px" aria-live="polite"></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="sv-btn" type="submit">Save profile</button>
+  <button class="sv-btn2" type="button" id="sv-profile-signout">Sign out (local)</button></div>
+  <p class="sv-p" style="margin-top:12px">Saved on this device. When the database is connected, the same profile syncs to your account.</p>
+ </form>
+ <div class="sv-grid">
+  <div class="sv-card"><h3 class="sv-h3">Security settings</h3><p class="sv-p">Password, two-factor authentication and sessions.</p><p style="margin-top:10px"><a class="sv-btn2" href="#securitysettings" data-goto="securitysettings">Open security settings</a></p></div>
+  <div class="sv-card"><h3 class="sv-h3">Notifications</h3><p class="sv-p">Choose what Sayvumi may notify you about.</p><p style="margin-top:10px"><a class="sv-btn2" href="#notifications" data-goto="notifications">Notification settings</a></p></div>
+  <div class="sv-card"><h3 class="sv-h3">Your data</h3><p class="sv-p">Download everything or delete it permanently.</p><p style="margin-top:10px"><a class="sv-btn2" href="#data" data-goto="data">Data export &amp; delete</a></p></div>
+ </div>
+ <div class="sv-card"><h2 class="sv-h2">Maintenance mode</h2>
+  <div class="sv-row"><div><h3 class="sv-h3">Preview maintenance page</h3><p class="sv-p">Shows visitors a friendly “back soon” screen. Preview only on this device until the owner enables it site-wide.</p></div>
+  <label class="sv-toggle"><input type="checkbox" id="sv-maintenance-toggle" aria-label="Maintenance mode preview"><i></i></label></div>
+ </div>
+</section>
+
+<section class="sv-page" id="page-projects" hidden>
+ <span class="sv-chip">Workspace</span><h1 class="sv-h1" style="margin:12px 0">My Projects</h1>
+ <p class="sv-p">Projects live on your device in local mode — export a project file to back it up or move it. When the database is connected, projects also sync to your account so you never lose them.</p>
+ <div class="sv-card"><h2 class="sv-h2">On this device</h2><div id="sv-projects-list" style="margin-top:10px"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+   <a class="sv-btn" href="#studio" data-goto="studio">New project in Studio</a>
+   <button type="button" class="sv-btn2" data-legacy="bdProjects">Open full project manager</button>
+   <a class="sv-btn2" href="#data" data-goto="data">Back up / export data</a></div></div>
+</section>
+
+<section class="sv-page" id="page-data" hidden>
+ <span class="sv-chip">Your data</span><h1 class="sv-h1" style="margin:12px 0">Data export &amp; delete</h1>
+ <p class="sv-p">Your data is yours. Download a copy any time, or delete everything stored on this device. Cloud data (once connected) follows the same rights — see <a class="sv-link" href="#privacy" data-goto="privacy">Privacy</a> and <a class="sv-link" href="#security" data-goto="security">Security</a>.</p>
+ <div class="sv-grid">
+  <div class="sv-card"><h3 class="sv-h3">Download my data</h3><p class="sv-p">Profile, settings, support tickets and preferences saved on this device, as one JSON file.</p>
+   <p style="margin-top:12px"><button type="button" class="sv-btn" id="sv-data-export">Download JSON</button></p></div>
+  <div class="sv-card"><h3 class="sv-h3">Delete my local data</h3><p class="sv-p">Permanently removes profile, settings and tickets from this device. Studio project files you exported are not affected.</p>
+   <p style="margin-top:12px"><button type="button" class="sv-btn-danger" id="sv-data-delete">Delete local data…</button></p></div>
+ </div>
+ <p id="sv-data-msg" hidden aria-live="polite"></p>
+ <div class="sv-card" id="sv-data-confirm" hidden><h3 class="sv-h3">Are you sure?</h3>
+  <p class="sv-p">This cannot be undone. Type <b>DELETE</b> to confirm.</p>
+  <input class="sv-input" id="sv-data-confirm-input" type="text" placeholder="DELETE" style="margin-top:10px">
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button type="button" class="sv-btn-danger" id="sv-data-confirm-btn">Yes, delete everything</button>
+  <button type="button" class="sv-btn2" id="sv-data-cancel-btn">Cancel</button></div></div>
+</section>
+
+<section class="sv-page" id="page-securitysettings" hidden>
+ <span class="sv-chip">Account security</span><h1 class="sv-h1" style="margin:12px 0">Security settings</h1>
+ <div class="sv-note" data-sv-dbnote><b>Database not connected yet — local mode.</b> Password change, 2FA and sessions activate with your cloud account. Guest mode has no password to protect.</div>
+ <div class="sv-card"><h2 class="sv-h2">Password</h2>
+  <form id="sv-pass-form" novalidate>
+   <label class="sv-label" for="sv-pass-current">Current password</label>
+   <input class="sv-input" id="sv-pass-current" type="password" autocomplete="current-password">
+   <label class="sv-label" for="sv-pass-new">New password</label>
+   <input class="sv-input" id="sv-pass-new" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+   <p id="sv-pass-msg" hidden style="margin-top:12px" aria-live="polite"></p>
+   <button class="sv-btn" type="submit" style="margin-top:14px">Change password</button></form></div>
+ <div class="sv-card"><h2 class="sv-h2">Two-factor authentication (2FA)</h2>
+  <div class="sv-row"><div><h3 class="sv-h3">Authenticator app</h3><p class="sv-p">Adds a 6-digit code from your authenticator app at sign-in. Strongly recommended once accounts are live.</p></div>
+  <label class="sv-toggle"><input type="checkbox" id="sv-2fa-toggle" aria-label="Two-factor authentication"><i></i></label></div>
+  <p id="sv-2fa-msg" hidden aria-live="polite"></p>
+  <ol class="sv-list" style="list-style:decimal"><li>Install an authenticator app (Google Authenticator, Authy, etc.).</li><li>When accounts go live, scan the QR code shown here.</li><li>Enter the 6-digit code to confirm — then every sign-in asks for it.</li></ol></div>
+ <div class="sv-card"><h2 class="sv-h2">Sessions</h2>
+  <p class="sv-p">This device — local guest session. Cloud sessions will be listed here with “sign out everywhere” once the database is connected.</p>
+  <p style="margin-top:12px"><button type="button" class="sv-btn2" id="sv-sessions-btn">Sign out everywhere</button></p>
+  <p id="sv-sessions-msg" hidden aria-live="polite"></p></div>
+</section>
+
+<section class="sv-page" id="page-notifications" hidden>
+ <span class="sv-chip">Settings</span><h1 class="sv-h1" style="margin:12px 0">Notification settings</h1>
+ <p class="sv-p">Saved on this device now; applied to email once accounts are live. Sayvumi never sends marketing without your opt-in.</p>
+ <div class="sv-card" id="sv-notif-card">
+  <div class="sv-row"><div><h3 class="sv-h3">Project finished</h3><p class="sv-p">When a dub or export completes.</p></div><label class="sv-toggle"><input type="checkbox" data-notif="project" checked aria-label="Project finished notifications"><i></i></label></div>
+  <div class="sv-row"><div><h3 class="sv-h3">Security alerts</h3><p class="sv-p">New sign-ins and password changes. Recommended on.</p></div><label class="sv-toggle"><input type="checkbox" data-notif="security" checked aria-label="Security alert notifications"><i></i></label></div>
+  <div class="sv-row"><div><h3 class="sv-h3">Product updates</h3><p class="sv-p">New languages, voices and features.</p></div><label class="sv-toggle"><input type="checkbox" data-notif="updates" aria-label="Product update notifications"><i></i></label></div>
+  <div class="sv-row"><div><h3 class="sv-h3">Community news</h3><p class="sv-p">Creator stories and community events.</p></div><label class="sv-toggle"><input type="checkbox" data-notif="community" aria-label="Community news notifications"><i></i></label></div>
+ </div>
+ <p id="sv-notif-msg" hidden aria-live="polite"></p>
+</section>
+<section class="sv-page" id="page-security" hidden>
+ <span class="sv-chip">Security</span><h1 class="sv-h1" style="margin:12px 0">Your media and data, protected</h1>
+ <p class="sv-p">Sayvumi is local-first: dubbing, transcription and voice generation run on your device, so your media does not need to leave it. Cloud features are optional and designed so each user can only ever access their own data.</p>
+ <div class="sv-grid">
+  <div class="sv-card"><h3 class="sv-h3">Local-first processing</h3><p class="sv-p">Core tools run in your browser or Windows GPU engine. No uploads are required for the free core, and guest mode creates no account at all.</p></div>
+  <div class="sv-card"><h3 class="sv-h3">Row-level security (cloud)</h3><p class="sv-p">When the free database is connected, every table uses row-level security: a signed-in user can read and write only rows they own. The public anon key alone grants no access to anyone's data.</p></div>
+  <div class="sv-card"><h3 class="sv-h3">Keys handled safely</h3><p class="sv-p">Only the publishable anon key ever ships in the website. The service-role key is never exposed in client code.</p></div>
+  <div class="sv-card"><h3 class="sv-h3">Consent-only voice cloning</h3><p class="sv-p">Clone only your own voice or one you have explicit permission for. Cloning someone else without consent is prohibited — see the <a class="sv-link" href="#aidisclosure" data-goto="aidisclosure">voice consent policy</a>.</p></div>
+  <div class="sv-card"><h3 class="sv-h3">Backups, so data is not lost</h3><p class="sv-p">Export project files and your data JSON any time. Cloud projects (once connected) are backed up on the database's free tier, and export/delete rights always remain yours.</p></div>
+  <div class="sv-card"><h3 class="sv-h3">No training without permission</h3><p class="sv-p">Your media and voices are never used to train models, and never sold, without your explicit permission.</p></div>
+ </div>
+ <div class="sv-card"><h2 class="sv-h2">Your data rights</h2>
+  <ul class="sv-list"><li><b>Access &amp; export:</b> download your data any time from <a class="sv-link" href="#data" data-goto="data">Data export</a>.</li>
+  <li><b>Delete:</b> remove local data instantly; cloud deletion removes your rows permanently.</li>
+  <li><b>Correct:</b> edit your profile details whenever they change.</li>
+  <li><b>Withdraw consent:</b> turn off notifications and optional sync at any time.</li></ul>
+  <p style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><a class="sv-btn2" href="#securitysettings" data-goto="securitysettings">Security settings &amp; 2FA</a>
+  <a class="sv-btn2" href="mailto:shivgarg597@gmail.com?subject=Sayvumi%20security%20report">Report a security issue</a></p></div>
+</section>
+
+<section class="sv-page" id="page-faq" hidden>
+ <span class="sv-chip">FAQ</span><h1 class="sv-h1" style="margin:12px 0">Frequently asked questions</h1>
+ <div style="display:flex;flex-direction:column;gap:10px" id="sv-faq-list"></div>
+ <div class="sv-card"><h2 class="sv-h2">Still stuck?</h2><p class="sv-p">Support is free too.</p>
+ <p style="margin-top:12px"><a class="sv-btn" href="#support" data-goto="support">Contact support</a></p></div>
+</section>
+
+<section class="sv-page" id="page-support" hidden>
+ <span class="sv-chip">Support</span><h1 class="sv-h1" style="margin:12px 0">Support &amp; contact</h1>
+ <p class="sv-p">Send a message and it opens in your email app addressed to us, with a copy saved as a ticket on this device so you can track it. No account needed.</p>
+ <form class="sv-card" id="sv-support-form" novalidate>
+  <label class="sv-label" for="sv-support-name">Your name</label>
+  <input class="sv-input" id="sv-support-name" type="text" autocomplete="name" placeholder="Your name">
+  <label class="sv-label" for="sv-support-email">Your email</label>
+  <input class="sv-input" id="sv-support-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+  <label class="sv-label" for="sv-support-topic">Topic</label>
+  <select class="sv-input" id="sv-support-topic"><option>Dubbing help</option><option>Voice quality</option><option>Account / login</option><option>Data &amp; privacy</option><option>Bug report</option><option>Feature request</option><option>Other</option></select>
+  <label class="sv-label" for="sv-support-msg">Message</label>
+  <textarea class="sv-input" id="sv-support-msg" rows="5" placeholder="Describe the issue — what you did, what happened, what you expected." required></textarea>
+  <p id="sv-support-status" hidden style="margin-top:12px" aria-live="polite"></p>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+   <button class="sv-btn" type="submit">Send via email + save ticket</button>
+   <a class="sv-btn2" href="mailto:shivgarg597@gmail.com?subject=Sayvumi%20support">Email directly</a></div>
+ </form>
+ <div class="sv-card"><h2 class="sv-h2">My tickets on this device</h2><div id="sv-tickets-list" style="margin-top:8px"></div></div>
+</section>
+
+<section class="sv-page" id="page-contact" hidden>
+ <span class="sv-chip">Contact</span><h1 class="sv-h1" style="margin:12px 0">Contact Sayvumi</h1>
+ <div class="sv-grid">
+  <div class="sv-card"><h3 class="sv-h3">Support</h3><p class="sv-p">Help with dubbing, accounts or data.</p><p style="margin-top:10px"><a class="sv-btn" href="#support" data-goto="support">Open support form</a></p></div>
+  <div class="sv-card"><h3 class="sv-h3">Email</h3><p class="sv-p">shivgarg597@gmail.com</p><p style="margin-top:10px"><a class="sv-btn2" href="mailto:shivgarg597@gmail.com">Write email</a></p></div>
+  <div class="sv-card"><h3 class="sv-h3">Press &amp; partners</h3><p class="sv-p">Media kit and partnership enquiries.</p><p style="margin-top:10px"><a class="sv-btn2" href="#press" data-goto="press">Press kit</a> <a class="sv-btn2" href="#partners" data-goto="partners">Partners</a></p></div>
+  <div class="sv-card"><h3 class="sv-h3">Report abuse</h3><p class="sv-p">Voice misuse, impersonation or harmful content.</p><p style="margin-top:10px"><a class="sv-btn2" href="#report" data-goto="report">Report abuse</a></p></div>
+ </div>
+</section>
+
+<section class="sv-page" id="page-privacy" hidden>
+ <span class="sv-chip">Legal</span><h1 class="sv-h1" style="margin:12px 0">Privacy Policy</h1>
+ <p class="sv-p">Last updated 22 December 2026. Plain-language summary first: Sayvumi's core runs on your device, needs no account, uses no paid trackers, and never sells your data or trains on it without permission.</p>
+ <div class="sv-card"><h2 class="sv-h2">What stays on your device</h2><p class="sv-p">Media you import, transcripts, translations, generated voices and projects are processed locally in guest mode. Profile details, settings and support tickets you save are stored in your browser on this device only, until you export or delete them.</p>
+ <h2 class="sv-h2">What an account adds (when connected)</h2><p class="sv-p">If you create an account after the free database is connected, we store your email, profile, projects you choose to sync, and settings — protected by row-level security so only you can access your rows. Passwords are handled by the auth provider and never stored in plain text.</p>
+ <h2 class="sv-h2">Cookies &amp; analytics</h2><p class="sv-p">No advertising cookies and no paid analytics. A small consent choice is remembered on your device; see the <a class="sv-link" href="#cookies" data-goto="cookies">Cookie Policy</a>.</p>
+ <h2 class="sv-h2">Your rights</h2><p class="sv-p">Export or delete your data any time from <a class="sv-link" href="#data" data-goto="data">Data export &amp; delete</a>. For anything else, email <a class="sv-link" href="mailto:shivgarg597@gmail.com?subject=Sayvumi%20privacy">shivgarg597@gmail.com</a>.</p>
+ <h2 class="sv-h2">Children</h2><p class="sv-p">Sayvumi is not directed at children under 13. See <a class="sv-link" href="#childsafety" data-goto="childsafety">Child Safety</a>.</p></div>
+</section>
+
+<section class="sv-page" id="page-terms" hidden>
+ <span class="sv-chip">Legal</span><h1 class="sv-h1" style="margin:12px 0">Terms of Use</h1>
+ <p class="sv-p">Last updated 22 December 2026.</p>
+ <div class="sv-card"><h2 class="sv-h2">The service</h2><p class="sv-p">Sayvumi provides free AI localization tools — dubbing, subtitle translation, voice generation and transcription — running locally in your browser or on your own hardware. Features improve continuously; some languages and voices are still in progress and are labelled honestly in the studio.</p>
+ <h2 class="sv-h2">Your content</h2><p class="sv-p">You keep all rights to media you import and outputs you create. You are responsible for having the rights to dub or translate the content you use, and for disclosing AI-generated voices where required (see <a class="sv-link" href="#aidisclosure" data-goto="aidisclosure">AI Disclosure</a>).</p>
+ <h2 class="sv-h2">Prohibited use</h2><ul class="sv-list"><li>Cloning or imitating a person's voice without their consent</li><li>Impersonation, fraud, or deceptive synthetic media</li><li>Content that harms children or breaks the law</li><li>Abusing free infrastructure to deny service to others</li></ul>
+ <h2 class="sv-h2">Free core</h2><p class="sv-p">The core studio is free with no paid APIs behind it. Because processing runs on your device, performance depends on your hardware. The service is provided “as is” while in active development.</p>
+ <h2 class="sv-h2">Contact</h2><p class="sv-p">Questions: <a class="sv-link" href="mailto:shivgarg597@gmail.com?subject=Sayvumi%20terms">shivgarg597@gmail.com</a>.</p></div>
+</section>
+
+<section class="sv-page" id="page-cookies" hidden>
+ <span class="sv-chip">Legal</span><h1 class="sv-h1" style="margin:12px 0">Cookie Policy</h1>
+ <div class="sv-card"><p class="sv-p">Sayvumi uses no advertising or cross-site tracking cookies and no paid analytics. The only things remembered are functional choices stored on your own device: your cookie consent, profile/settings you save, and studio preferences.</p>
+ <h2 class="sv-h2">Your choice</h2><p class="sv-p" id="sv-cookie-state">Checking your saved choice…</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+  <button type="button" class="sv-btn" data-cookie-choice="all">Accept functional storage</button>
+  <button type="button" class="sv-btn2" data-cookie-choice="essential">Essential only</button>
+  <button type="button" class="sv-btn2" data-cookie-choice="none">Reject all</button></div>
+ <p class="sv-p" style="margin-top:12px">Rejecting never blocks the studio — guest mode keeps working; settings simply will not be remembered between visits.</p></div>
+</section>
+
+<section class="sv-page" id="page-dmca" hidden>
+ <span class="sv-chip">Legal</span><h1 class="sv-h1" style="margin:12px 0">Copyright &amp; DMCA</h1>
+ <div class="sv-card"><p class="sv-p">Sayvumi is a tool that runs on your device; we do not host your media. If you believe content created or shared through Sayvumi infringes your copyright, or your own work was dubbed without permission, contact us and we will help.</p>
+ <h2 class="sv-h2">Send a takedown / complaint</h2>
+ <ul class="sv-list"><li>Your name and contact email</li><li>Link or description of the original work</li><li>Link or description of the infringing dub/content</li><li>A statement that you own the rights or act for the owner</li></ul>
+ <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><a class="sv-btn" href="mailto:shivgarg597@gmail.com?subject=Sayvumi%20copyright%20complaint">Email copyright complaint</a>
+ <a class="sv-btn2" href="#report" data-goto="report">Report abuse form</a></p></div>
+</section>
+
+<section class="sv-page" id="page-aidisclosure" hidden>
+ <span class="sv-chip">Trust &amp; safety</span><h1 class="sv-h1" style="margin:12px 0">AI disclosure &amp; voice consent</h1>
+ <div class="sv-card"><h2 class="sv-h2">Disclose AI voices</h2><p class="sv-p">When you publish dubbed or generated audio, disclose that the voice is AI-generated where the platform or law requires it — for example in the video description. Honest labelling protects your audience and your channel.</p>
+ <h2 class="sv-h2">Voice consent policy</h2><ul class="sv-list">
+ <li>Clone only your own voice, or a voice whose owner gave you explicit, informed consent.</li>
+ <li>Never use a cloned voice to impersonate, defraud, or put words in someone's mouth.</li>
+ <li>Public-figure voices still require consent — fame is not permission.</li>
+ <li>If someone asks you to stop using their voice, stop and delete the clone.</li></ul>
+ <h2 class="sv-h2">Report misuse</h2><p class="sv-p">If your voice was cloned without consent, tell us — we treat these reports as priority.</p>
+ <p style="margin-top:12px"><a class="sv-btn" href="#report" data-goto="report">Report voice misuse</a></p></div>
+</section>
+
+<section class="sv-page" id="page-childsafety" hidden>
+ <span class="sv-chip">Trust &amp; safety</span><h1 class="sv-h1" style="margin:12px 0">Child safety</h1>
+ <div class="sv-card"><p class="sv-p">Sayvumi is not directed at children under 13, and accounts (when live) require users to meet the minimum age in their country. We never knowingly collect data from children.</p>
+ <ul class="sv-list"><li>Never clone or imitate a child's voice.</li><li>Never create synthetic media that sexualises or endangers minors — zero tolerance.</li><li>Educators using Sayvumi with students should follow their institution's consent rules.</li></ul>
+ <p style="margin-top:12px"><a class="sv-btn" href="#report" data-goto="report">Report a child-safety concern</a></p></div>
+</section>
+
+<section class="sv-page" id="page-report" hidden>
+ <span class="sv-chip">Trust &amp; safety</span><h1 class="sv-h1" style="margin:12px 0">Report abuse</h1>
+ <p class="sv-p">Voice misuse, impersonation, copyright or harmful content — report it here. The report opens in your email app and a copy is saved on this device.</p>
+ <form class="sv-card" id="sv-report-form" novalidate>
+  <label class="sv-label" for="sv-report-type">Type of abuse</label>
+  <select class="sv-input" id="sv-report-type"><option>My voice cloned without consent</option><option>Impersonation / fraud</option><option>Copyright infringement</option><option>Child safety</option><option>Harassment / harmful content</option><option>Other</option></select>
+  <label class="sv-label" for="sv-report-link">Link to the content (if any)</label>
+  <input class="sv-input" id="sv-report-link" type="text" placeholder="https://…">
+  <label class="sv-label" for="sv-report-email">Your email</label>
+  <input class="sv-input" id="sv-report-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+  <label class="sv-label" for="sv-report-msg">Details</label>
+  <textarea class="sv-input" id="sv-report-msg" rows="4" placeholder="What happened? Who is affected?" required></textarea>
+  <p id="sv-report-status" hidden style="margin-top:12px" aria-live="polite"></p>
+  <button class="sv-btn" type="submit" style="margin-top:16px">Send report</button>
+ </form>
+</section>
+
+<section class="sv-page" id="page-recovery" hidden>
+ <span class="sv-chip">Account help</span><h1 class="sv-h1" style="margin:12px 0">Account recovery</h1>
+ <div class="sv-grid">
+  <div class="sv-card"><h3 class="sv-h3">Forgot password</h3><p class="sv-p">Reset by email once accounts are live.</p><p style="margin-top:10px"><a class="sv-btn2" href="#forgot" data-goto="forgot">Reset password</a></p></div>
+  <div class="sv-card"><h3 class="sv-h3">Lost email access</h3><p class="sv-p">Contact support from any email with proof the account is yours; we will verify before making changes.</p><p style="margin-top:10px"><a class="sv-btn2" href="#support" data-goto="support">Contact support</a></p></div>
+  <div class="sv-card"><h3 class="sv-h3">Lost 2FA device</h3><p class="sv-p">Use a backup code, or contact support for identity verification. Keep backup codes somewhere safe and offline.</p><p style="margin-top:10px"><a class="sv-btn2" href="#securitysettings" data-goto="securitysettings">Security settings</a></p></div>
+  <div class="sv-card"><h3 class="sv-h3">No account at all?</h3><p class="sv-p">Guest mode needs no recovery — your local projects stay on your device. Export backups regularly.</p><p style="margin-top:10px"><a class="sv-btn2" href="#data" data-goto="data">Back up data</a></p></div>
+ </div>
+</section>
+
+<section class="sv-page" id="page-accessibility" hidden>
+ <span class="sv-chip">Accessibility</span><h1 class="sv-h1" style="margin:12px 0">Accessibility</h1>
+ <div class="sv-card"><p class="sv-p">Sayvumi is built for everyone who creates. Current commitments:</p>
+ <ul class="sv-list"><li>Keyboard-navigable pages with visible focus states</li><li>Readable contrast in the plum/lavender design system</li><li>Captions and transcripts as first-class exports, not an afterthought</li><li>RTL layout support for Urdu/Arabic checking</li><li>Reduced-motion respect in the studio</li></ul>
+ <p class="sv-p">Found a barrier? Tell us and we will fix it.</p>
+ <p style="margin-top:12px"><a class="sv-btn" href="#support" data-goto="support">Report an accessibility issue</a></p></div>
+</section>
+<section class="sv-page" id="page-download" hidden>
+ <span class="sv-chip">Download</span><h1 class="sv-h1" style="margin:12px 0">Windows GPU engine</h1>
+ <p class="sv-p">The browser studio is the full core. For long videos, full-resolution renders and faster voice generation, Sayvumi's local engine runs on your own Windows PC with an NVIDIA GPU — still free, still no uploads.</p>
+ <div class="sv-grid">
+  <div class="sv-card"><h3 class="sv-h3">What it adds</h3><ul class="sv-list"><li>Full-resolution video render (beyond the browser's 1280px cap)</li><li>Faster transcription and voice generation on CUDA</li><li>Batch queues for many files and languages</li></ul></div>
+  <div class="sv-card"><h3 class="sv-h3">Requirements</h3><ul class="sv-list"><li>Windows 10/11, 64-bit</li><li>NVIDIA GPU recommended (CPU fallback is slower)</li><li>Disk space for models you choose to install</li></ul></div>
+ </div>
+ <div class="sv-note"><b>Status:</b> the packaged Windows installer is being prepared. Until it is published, use the browser studio — it is the same core, free, with no install. We will announce the download on the <a class="sv-link" href="#changelog" data-goto="changelog">Changelog</a> — no fake download buttons here.</div>
+ <p style="display:flex;gap:10px;flex-wrap:wrap"><a class="sv-btn" href="#studio" data-goto="studio">Use browser studio now</a>
+ <button type="button" class="sv-btn2" data-legacy="hardwareInfo">Check my GPU in studio</button></p>
+</section>
+
+<section class="sv-page" id="page-developers" hidden>
+ <span class="sv-chip">Developers</span><h1 class="sv-h1" style="margin:12px 0">API &amp; developers</h1>
+ <div class="sv-card"><h2 class="sv-h2">Honest status: local-first, API later</h2>
+ <p class="sv-p">Sayvumi runs on free, open models on your device, so there is no paid cloud API to sell you. A developer API is on the <a class="sv-link" href="#roadmap" data-goto="roadmap">roadmap</a> as a local/self-hosted interface first — your hardware, your data, zero per-call cost.</p>
+ <h2 class="sv-h2">Build with Sayvumi today</h2>
+ <ul class="sv-list"><li>Export project files, subtitles and transcripts in standard formats (SRT, VTT, JSON, WAV/MP3, MP4)</li>
+ <li>Automate around exported files in your existing pipeline</li>
+ <li>Request API features via support — real use cases shape the roadmap</li></ul>
+ <p style="margin-top:12px"><a class="sv-btn2" href="#support" data-goto="support">Request developer access</a></p></div>
+</section>
+
+<section class="sv-page" id="page-blog" hidden>
+ <span class="sv-chip">Blog</span><h1 class="sv-h1" style="margin:12px 0">Sayvumi blog</h1>
+ <div class="sv-grid">
+  <article class="sv-card"><span class="sv-chip grey">December 2026</span><h3 class="sv-h3" style="margin:10px 0 6px">Sayvumi gets its name — and its home</h3><p class="sv-p">After checking many names for collisions, the studio became Sayvumi: “Say it once. Hear it in every language.” Its home is sayvumi.cyou.</p></article>
+  <article class="sv-card"><span class="sv-chip grey">December 2026</span><h3 class="sv-h3" style="margin:10px 0 6px">Why Hindi and Hinglish come first</h3><p class="sv-p">Most dubbing tools treat Hindi as one checkbox among many. We build for how India actually speaks — including Hinglish — then extend to every language.</p></article>
+  <article class="sv-card"><span class="sv-chip grey">December 2026</span><h3 class="sv-h3" style="margin:10px 0 6px">Free means free: zero paid APIs</h3><p class="sv-p">Sayvumi's core runs on open models on your device. No per-minute credits, no card, no trial that expires. Here is how that stays sustainable.</p></article>
+ </div>
+ <p class="sv-p">Product changes are tracked in the <a class="sv-link" href="#changelog" data-goto="changelog">Changelog</a>.</p>
+</section>
+
+<section class="sv-page" id="page-changelog" hidden>
+ <span class="sv-chip">Changelog</span><h1 class="sv-h1" style="margin:12px 0">What's new</h1>
+ <div class="sv-card">
+  <div class="sv-row"><div><h3 class="sv-h3">Complete website</h3><p class="sv-p">Security, FAQ, support, about, login/sign-up, invite, password and email pages, pricing, tools, legal and account settings — all in the studio design.</p></div><span class="sv-chip">22 Dec 2026</span></div>
+  <div class="sv-row"><div><h3 class="sv-h3">Sayvumi name + sayvumi.cyou</h3><p class="sv-p">Final name chosen after availability checks; domain registered and being connected.</p></div><span class="sv-chip grey">Dec 2026</span></div>
+  <div class="sv-row"><div><h3 class="sv-h3">Studio v2.4</h3><p class="sv-p">Dashboard, Dubbing Studio and Export Center in the approved design; 52-language registry, 47 voices.</p></div><span class="sv-chip grey">Dec 2026</span></div>
+  <div class="sv-row"><div><h3 class="sv-h3">Translation &amp; ASR v2</h3><p class="sv-p">Improved Hindi/Hinglish handling; voice quality work continues as top priority.</p></div><span class="sv-chip grey">Dec 2026</span></div>
+ </div>
+</section>
+
+<section class="sv-page" id="page-roadmap" hidden>
+ <span class="sv-chip">Roadmap</span><h1 class="sv-h1" style="margin:12px 0">Where Sayvumi is going</h1>
+ <div class="sv-grid">
+  <div class="sv-card"><span class="sv-chip green">Now</span><h3 class="sv-h3" style="margin:10px 0 6px">Voice quality first</h3><p class="sv-p">Natural Hindi/Hinglish voices that do not “feel AI” — the highest priority before public launch push.</p></div>
+  <div class="sv-card"><span class="sv-chip">Next</span><h3 class="sv-h3" style="margin:10px 0 6px">Accounts &amp; sync</h3><p class="sv-p">Free database connection: sign-in, project sync, backups — so nobody loses their work.</p></div>
+  <div class="sv-card"><span class="sv-chip">Next</span><h3 class="sv-h3" style="margin:10px 0 6px">sayvumi.cyou live</h3><p class="sv-p">Domain connected with HTTPS as the public home of the studio.</p></div>
+  <div class="sv-card"><span class="sv-chip grey">Later</span><h3 class="sv-h3" style="margin:10px 0 6px">Windows installer &amp; local API</h3><p class="sv-p">Packaged GPU engine and a self-hosted developer interface — still zero-cost.</p></div>
+  <div class="sv-card"><span class="sv-chip grey">Later</span><h3 class="sv-h3" style="margin:10px 0 6px">More voices, more languages</h3><p class="sv-p">Close the remaining voice gaps in the 52-language registry as quality free voices become available.</p></div>
+ </div>
+ <p class="sv-p">Roadmap order can change based on real user feedback — <a class="sv-link" href="#support" data-goto="support">tell us what you need</a>.</p>
+</section>
+
+<section class="sv-page" id="page-status" hidden>
+ <span class="sv-chip">Status</span><h1 class="sv-h1" style="margin:12px 0">System status</h1>
+ <div class="sv-card">
+  <div class="sv-row"><div><h3 class="sv-h3">Browser studio</h3><p class="sv-p">Dubbing, subtitles, voice, transcription — runs on your device.</p></div><span class="sv-chip green">Operational</span></div>
+  <div class="sv-row"><div><h3 class="sv-h3">Accounts &amp; database</h3><p class="sv-p">Free database being connected; local mode meanwhile.</p></div><span class="sv-chip amber">Connecting</span></div>
+  <div class="sv-row"><div><h3 class="sv-h3">sayvumi.cyou domain</h3><p class="sv-p">Registered; DNS/HTTPS connection in progress.</p></div><span class="sv-chip amber">Connecting</span></div>
+  <div class="sv-row"><div><h3 class="sv-h3">Windows GPU engine</h3><p class="sv-p">Packaged installer in preparation.</p></div><span class="sv-chip grey">In preparation</span></div>
+ </div>
+ <p class="sv-p">Because the core is local, studio work continues even if cloud services are down.</p>
+</section>
+
+<section class="sv-page" id="page-community" hidden>
+ <span class="sv-chip">Community</span><h1 class="sv-h1" style="margin:12px 0">Creators helping creators</h1>
+ <p class="sv-p">Sayvumi grows genuinely — real creators, real feedback, no purchased followers or fake engagement.</p>
+ <div class="sv-grid">
+  <div class="sv-card"><h3 class="sv-h3">Share your dub</h3><p class="sv-p">Published a Sayvumi dub? Send us the link — good examples help other creators learn.</p><p style="margin-top:10px"><a class="sv-btn2" href="#support" data-goto="support">Share via support</a></p></div>
+  <div class="sv-card"><h3 class="sv-h3">Invite a creator</h3><p class="sv-p">The best growth is a friend telling a friend.</p><p style="margin-top:10px"><a class="sv-btn2" href="#invite" data-goto="invite">Invite friends</a></p></div>
+  <div class="sv-card"><h3 class="sv-h3">Shape the roadmap</h3><p class="sv-p">Feature requests from real workflows get priority.</p><p style="margin-top:10px"><a class="sv-btn2" href="#roadmap" data-goto="roadmap">See roadmap</a></p></div>
+ </div>
+</section>
+
+<section class="sv-page" id="page-partners" hidden>
+ <span class="sv-chip">Partners</span><h1 class="sv-h1" style="margin:12px 0">Partner with Sayvumi</h1>
+ <div class="sv-card"><p class="sv-p">Educators, creator communities, regional media and open-source model builders — if you help people speak to every language, we should talk. Partnerships are genuine collaborations; we do not buy links, reviews or fake promotion.</p>
+ <p style="margin-top:14px"><a class="sv-btn" href="mailto:shivgarg597@gmail.com?subject=Sayvumi%20partnership">Propose a partnership</a></p></div>
+</section>
+
+<section class="sv-page" id="page-press" hidden>
+ <span class="sv-chip">Press</span><h1 class="sv-h1" style="margin:12px 0">Press &amp; about kit</h1>
+ <div class="sv-card"><h2 class="sv-h2">One-liner</h2><p class="sv-p">Sayvumi is a free, local-first AI localization studio — “Say it once. Hear it in every language.” — with Hindi/Hinglish priority, 52 languages and no paid APIs.</p>
+ <h2 class="sv-h2">Facts (real, not inflated)</h2><ul class="sv-list">
+ <li>Core studio free forever; guest mode, no mandatory registration</li>
+ <li>52-language registry; 47 voices ready, rest honestly labelled</li>
+ <li>Runs in browser or on user's Windows GPU; media stays on device</li>
+ <li>Home: sayvumi.cyou · Contact: shivgarg597@gmail.com</li></ul>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+  <button type="button" class="sv-btn" id="sv-press-copy">Copy press summary</button>
+  <a class="sv-btn2" href="mailto:shivgarg597@gmail.com?subject=Sayvumi%20press">Press enquiries</a></div>
+ <p class="sv-p" id="sv-press-status" style="margin-top:10px" aria-live="polite"></p></div>
+</section>
+
+<section class="sv-page" id="page-careers" hidden>
+ <span class="sv-chip">Careers</span><h1 class="sv-h1" style="margin:12px 0">Careers</h1>
+ <div class="sv-card"><p class="sv-p">Honestly: Sayvumi is a small, founder-led project with no open paid roles right now, and we will not pretend otherwise. If you are an open-source contributor who cares about Hindi/Hinglish speech, voice quality or local-first AI, introduce yourself — collaboration starts with real work, not job ads.</p>
+ <p style="margin-top:14px"><a class="sv-btn2" href="mailto:shivgarg597@gmail.com?subject=Sayvumi%20collaboration">Introduce yourself</a></p></div>
+</section>
+
+<section class="sv-page" id="page-sitemap" hidden>
+ <span class="sv-chip">Sitemap</span><h1 class="sv-h1" style="margin:12px 0">Every page</h1>
+ <div class="sv-card"><div id="sv-sitemap-list" class="sv-grid"></div></div>
+</section>
+
+<section class="sv-page" id="page-notfound" hidden>
+ <div style="text-align:center;padding:40px 0">
+ <span class="sv-chip amber">404</span>
+ <h1 class="sv-h1" style="margin:16px 0 8px">This page took a wrong turn</h1>
+ <p class="sv-p" style="margin:0 auto">The page you asked for does not exist — but the studio does, and it is free.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px">
+  <a class="sv-btn" href="#dashboard" data-goto="dashboard">Go to Dashboard</a>
+  <a class="sv-btn2" href="#sitemap" data-goto="sitemap">See all pages</a>
+  <a class="sv-btn2" href="#support" data-goto="support">Get support</a></div></div>
+</section>
+
+<section class="sv-page" id="page-maintenance" hidden>
+ <div style="text-align:center;padding:40px 0">
+ <span class="sv-chip amber">Maintenance</span>
+ <h1 class="sv-h1" style="margin:16px 0 8px">Back soon — say it once more</h1>
+ <p class="sv-p" style="margin:0 auto">Sayvumi is briefly down for maintenance. Your local projects on your device are safe. Guest studio work resumes as soon as we are back.</p>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px">
+  <button type="button" class="sv-btn" id="sv-maintenance-exit">Exit maintenance preview</button>
+  <a class="sv-btn2" href="#status" data-goto="status">Check status</a></div></div>
+</section>
+
+      </div>
+    </main>
+  </div>
+</div>
 <div id="bd-toast" role="status" class="hidden px-4 py-3 rounded-md bg-plum-bar text-light-on-primary font-body text-body-md shadow-lg cursor-pointer"><span id="bd-toast-text"></span></div>
 <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
 <script>
@@ -8106,4 +8746,394 @@ else show("dashboard");
 })();
 </script>
 
+<script>
+/* Sayvumi complete website: pages, account, legal, support.
+   Zero-cost only: local-first, optional free Supabase when owner adds keys.
+   Auth never fakes success — unconfigured = honest local mode. */
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var toastTimer=null;
+function toast(msg){var t=$("bd-toast");if(!t)return;$("bd-toast-text").textContent=msg;t.classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.add("hidden");},6500);}
+
+/* ---- Supabase config placeholder (anon/publishable key ONLY) ---- */
+var SUPABASE_CONFIG={url:"PASTE_SUPABASE_PROJECT_URL_HERE",anonKey:"PASTE_SUPABASE_ANON_KEY_HERE"};
+var dbConfigured=SUPABASE_CONFIG.url.indexOf("PASTE_")!==0&&SUPABASE_CONFIG.anonKey.indexOf("PASTE_")!==0;
+var sbClient=null;
+function loadSupabase(){return new Promise(function(resolve,reject){
+  if(sbClient)return resolve(sbClient);
+  if(!dbConfigured)return reject(new Error("database not connected yet"));
+  function make(){try{sbClient=window.supabase.createClient(SUPABASE_CONFIG.url,SUPABASE_CONFIG.anonKey);resolve(sbClient);}catch(e){reject(e);}}
+  if(window.supabase&&window.supabase.createClient)return make();
+  var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js";
+  s.onload=make;s.onerror=function(){reject(new Error("offline or SDK blocked"));};document.head.appendChild(s);});}
+if(dbConfigured){document.querySelectorAll("[data-sv-dbnote]").forEach(function(n){n.className="sv-ok";n.innerHTML="<b>Database connected.</b> Your account syncs securely; guest mode still works.";});
+  var pill=$("sv-mode-pill");if(pill)pill.textContent="Cloud sync connected";}
+
+/* ---- local store (IndexedDB, same storage family as studio projects) ---- */
+var idb=null;
+function openDb(){return new Promise(function(resolve){if(idb)return resolve(idb);
+  try{var r=indexedDB.open("sayvumi-site",1);
+  r.onupgradeneeded=function(){r.result.createObjectStore("kv");};
+  r.onsuccess=function(){idb=r.result;resolve(idb);};
+  r.onerror=function(){resolve(null);};}catch(e){resolve(null);}});}
+function kvGet(key){return openDb().then(function(db){return new Promise(function(resolve){
+  if(!db)return resolve(null);try{var q=db.transaction("kv").objectStore("kv").get(key);
+  q.onsuccess=function(){resolve(q.result==null?null:q.result);};q.onerror=function(){resolve(null);};}catch(e){resolve(null);}});});}
+function kvSet(key,val){return openDb().then(function(db){return new Promise(function(resolve){
+  if(!db)return resolve(false);try{var q=db.transaction("kv","readwrite").objectStore("kv").put(val,key);
+  q.onsuccess=function(){resolve(true);};q.onerror=function(){resolve(false);};}catch(e){resolve(false);}});});}
+function kvDel(key){return openDb().then(function(db){return new Promise(function(resolve){
+  if(!db)return resolve(false);try{var q=db.transaction("kv","readwrite").objectStore("kv").delete(key);
+  q.onsuccess=function(){resolve(true);};q.onerror=function(){resolve(false);};}catch(e){resolve(false);}});});}
+function kvAll(){return openDb().then(function(db){return new Promise(function(resolve){
+  if(!db)return resolve({});var out={};try{var q=db.transaction("kv").objectStore("kv").openCursor();
+  q.onsuccess=function(){var c=q.result;if(c){out[c.key]=c.value;c.continue();}else resolve(out);};
+  q.onerror=function(){resolve(out);};}catch(e){resolve(out);}});});}
+
+/* ---- navigation model ---- */
+var NAV=[
+ ["Studio",[["dashboard","Dashboard","dashboard"],["studio","Dubbing Studio","movie"],["export","Export Center","ios_share"],["tools","Tools","construction"],["features","Features","auto_awesome"],["how","How it works","route"],["usecases","Use cases","groups"],["languages","Languages","language"],["voices","Voices","record_voice_over"],["pricing","Pricing","payments"],["download","Download","download"]]],
+ ["Account",[["login","Sign in","login"],["signup","Sign up","person_add"],["profile","Profile & settings","account_circle"],["projects","My Projects","folder_open"],["invite","Invite friends","group_add"],["forgot","Forgot password","lock_reset"],["verify","Verify email","mark_email_read"],["recovery","Account recovery","key"],["securitysettings","Security settings & 2FA","shield_lock"],["notifications","Notifications","notifications"],["data","Data export & delete","database"]]],
+ ["Company",[["about","About","info"],["blog","Blog","article"],["changelog","Changelog","history"],["roadmap","Roadmap","map"],["status","Status","monitor_heart"],["community","Community","diversity_3"],["partners","Partners","handshake"],["press","Press kit","newspaper"],["careers","Careers","work"],["developers","API / Developers","code"],["contact","Contact","mail"]]],
+ ["Help & legal",[["faq","FAQ","help"],["support","Support","support_agent"],["security","Security","security"],["privacy","Privacy Policy","privacy_tip"],["terms","Terms of Use","gavel"],["cookies","Cookie Policy","cookie"],["dmca","Copyright / DMCA","copyright"],["aidisclosure","AI disclosure & consent","smart_toy"],["childsafety","Child safety","child_care"],["report","Report abuse","flag"],["accessibility","Accessibility","accessibility"],["sitemap","Sitemap","account_tree"]]]
+];
+var TITLES={};NAV.forEach(function(g){g[1].forEach(function(p){TITLES[p[0]]=p[1]+" — Sayvumi";});});
+TITLES.notfound="Page not found — Sayvumi";TITLES.maintenance="Maintenance — Sayvumi";
+var PAGES={};document.querySelectorAll(".sv-page").forEach(function(s){PAGES[s.id.replace("page-","")]=s;});
+var currentPage=null;
+function gotoPage(name){
+  if(!PAGES[name])name="notfound";
+  Object.keys(PAGES).forEach(function(k){PAGES[k].hidden=k!==name;});
+  currentPage=name;
+  if(window.__bdShow)window.__bdShow("site",name);
+  document.title=TITLES[name]||"Sayvumi";
+  document.querySelectorAll("#sv-sidenav .sv-navlink").forEach(function(a){
+    a.classList.toggle("on",a.getAttribute("data-goto")===name);});
+  var bar=$("sv-sidebar");if(bar&&window.innerWidth<1024){bar.classList.add("hidden");bar.classList.remove("fixed","inset-y-0","left-0","z-40");}
+  window.scrollTo(0,0);
+  if(name==="profile")renderProfile();
+  if(name==="projects")renderProjects();
+  if(name==="support")renderTickets();
+  if(name==="cookies")renderCookieState();
+}
+/* capture before studio router so new pages win */
+document.addEventListener("click",function(e){
+  var g=e.target.closest("[data-goto]");if(!g)return;
+  var name=g.getAttribute("data-goto");
+  if(PAGES[name]){e.preventDefault();e.stopPropagation();gotoPage(name);}
+},true);
+/* side nav */
+var sidenav=$("sv-sidenav");
+if(sidenav){sidenav.innerHTML=NAV.map(function(g){
+  return '<div><div class="sv-navgroup">'+esc(g[0])+'</div>'+g[1].map(function(p){
+    return '<a class="sv-navlink" href="#'+p[0]+'" data-goto="'+p[0]+'"><span class="material-symbols-outlined" aria-hidden="true">'+p[2]+'</span><span>'+esc(p[1])+'</span></a>';}).join("")+"</div>";}).join("");}
+var mb=$("sv-mobile-nav-btn");
+if(mb)mb.addEventListener("click",function(){var bar=$("sv-sidebar");if(!bar)return;
+  ["hidden","fixed","inset-y-0","left-0","z-40"].forEach(function(c){bar.classList.toggle(c);});});
+/* sitemap */
+var sm=$("sv-sitemap-list");
+if(sm){sm.innerHTML=NAV.map(function(g){return '<div><h3 class="sv-h3">'+esc(g[0])+'</h3>'+g[1].map(function(p){
+  return '<p style="padding:3px 0"><a class="sv-link" href="#'+p[0]+'" data-goto="'+p[0]+'">'+esc(p[1])+"</a></p>";}).join("")+"</div>";}).join("");}
+
+/* ---- footer mega-links on every screen + header sign-in ---- */
+function footerHTML(){
+  var cols=NAV.map(function(g){return '<div><h3 style="font-family:Poppins,sans-serif;color:#fff;font-size:14px;margin:0 0 8px">'+esc(g[0])+"</h3>"+
+    g[1].map(function(p){return '<a class="sv-footlink" href="#'+p[0]+'" data-goto="'+p[0]+'">'+esc(p[1])+"</a>";}).join("")+"</div>";}).join("");
+  return '<div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px">'+
+   '<div><div style="font-family:Poppins,sans-serif;color:#fff;font-size:18px;font-weight:600">SAYVUMI</div>'+
+   '<p style="color:#CAC4D3;font-size:13.5px;line-height:1.6;margin:8px 0">Say it once. Hear it in every language.<br>Free core, local-first, Hindi/Hinglish priority. No paid APIs, no mandatory registration.</p>'+
+   '<a class="sv-footlink" href="mailto:shivgarg597@gmail.com">shivgarg597@gmail.com</a>'+
+   '<a class="sv-footlink" href="#invite" data-goto="invite">Invite a creator</a></div>'+cols+"</div>"+
+   '<div style="max-width:1200px;margin:26px auto 0;padding-top:16px;border-top:1px solid #4B4166;color:#948E9D;font-size:12.5px;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between">'+
+   "<span>© 2026 Sayvumi · sayvumi.cyou</span><span>Your media stays on your device in guest mode.</span></div>";
+}
+document.querySelectorAll(".bd-screen").forEach(function(scr){
+  var f=document.createElement("footer");
+  f.setAttribute("style","background:#251C33;padding:40px 24px calc(28px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));margin-top:auto");
+  f.innerHTML=footerHTML();scr.appendChild(f);
+  if(scr.getAttribute("data-screen")!=="site"){
+    var header=scr.querySelector("header");
+    if(header){var box=document.createElement("div");
+      box.setAttribute("style","display:flex;gap:8px;align-items:center");
+      box.innerHTML='<a href="#login" data-goto="login" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-sm sm:text-label-lg">Sign in</a>'+
+      '<a href="#signup" data-goto="signup" class="hidden md:inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-light-primary text-light-primary hover:bg-light-surface-container-low font-label text-label-lg">Sign up free</a>';
+      header.appendChild(box);}
+  }
+});
+
+/* ---- features + languages + faq content ---- */
+var FEATURES=[["AI Dubbing","Segment-by-segment translated voice with timing control.","studio"],
+["Subtitle Translator","SRT/VTT/ASS in, bilingual styled captions out.","export"],
+["Voice Generator","Text to downloadable voice, Hindi/Hinglish first.","dashboard"],
+["Transcription","Timestamps, speakers, transcript export.","studio"],
+["Background preservation","Keep music and effects under the new voice where separation runs.","studio"],
+["Batch localization","Queue many files across languages locally.","studio"],
+["52 languages","Honest per-language voice status in the registry.","languages"],
+["Export Center","MP4, MP3/WAV, subtitles, transcripts, project ZIP.","export"]];
+var fg=$("sv-feature-grid");
+if(fg)fg.innerHTML=FEATURES.map(function(f){return '<div class="sv-card"><h3 class="sv-h3">'+esc(f[0])+'</h3><p class="sv-p">'+esc(f[1])+
+  '</p><p style="margin-top:10px"><a class="sv-link" href="#'+f[2]+'" data-goto="'+f[2]+'">Open →</a></p></div>';}).join("");
+var LANGS=["Hindi","Hinglish","English","Urdu","Bengali","Tamil","Telugu","Marathi","Gujarati","Kannada","Malayalam","Punjabi","Odia","Assamese","Nepali","Sinhala","Spanish","Portuguese","French","German","Italian","Dutch","Russian","Ukrainian","Polish","Turkish","Arabic","Persian","Pashto","Indonesian","Malay","Vietnamese","Thai","Filipino","Japanese","Korean","Chinese (Simplified)","Chinese (Traditional)","Swahili","Yoruba","Igbo","Hausa","Amharic","Romanian","Czech","Greek","Hungarian","Swedish","Norwegian","Danish","Finnish","Hebrew"];
+var lg=$("sv-lang-grid");
+if(lg)lg.innerHTML=LANGS.map(function(l){return '<span class="sv-chip grey">'+esc(l)+"</span>";}).join("");
+var FAQ=[["Is Sayvumi really free?","Yes. The core studio is free forever with no per-minute credits and no card. Processing runs on your device using open models, so there is no paid API bill to pass on to you."],
+["Do I need an account?","No. Guest mode is the full core studio. An account (when the free database is connected) only adds sync across devices and account controls."],
+["Which languages and voices work today?","The registry covers 52 languages with 47 voices ready; a few are partial or pending and are labelled honestly in the studio. Translation and subtitles work even where a voice is pending. Hindi and Hinglish get quality priority."],
+["How good is the Hindi voice?","Improving — it is our top priority and not yet final. Generate a take, listen, and regenerate; you can edit wording before voicing. We would rather state this honestly than claim perfection."],
+["Does my media get uploaded?","Not in guest/local mode: processing happens in your browser or on your Windows GPU. Cloud sync, once connected, only stores what you choose to sync, protected so only you can access it."],
+["Can I clone my voice?","Only your own voice, or one you have explicit consent for. Cloning someone else without consent is prohibited."],
+["What can I export?","Dubbed MP4, clean voice MP3/WAV, subtitles (SRT/VTT and styled variants), timestamped transcripts and full project ZIPs. Browser video render caps at 1280px long edge; full resolution uses the local Windows engine."],
+["Will I lose my projects?","Export project files for backup any time. Once accounts are connected, synced projects are backed up so a lost device does not mean lost work. Data export and deletion are always available."],
+["Why does sign-in say local mode?","The free database is being connected by the owner. Until then accounts are stored only on your device and we say so plainly — no fake login success."],
+["Can I use Sayvumi commercially?","Yes — dub your own or licensed content for channels, courses and business. Disclose AI voices where platforms or law require it."]];
+var fl=$("sv-faq-list");
+if(fl)fl.innerHTML=FAQ.map(function(q){return '<details class="sv-faq"><summary>'+esc(q[0])+"</summary><p>"+esc(q[1])+"</p></details>";}).join("");
+
+/* ---- helpers for forms ---- */
+function showMsg(el,text,ok){if(!el)return;el.hidden=false;el.className=ok?"sv-ok":"sv-err";el.textContent=text;}
+function openMail(href){var a=document.createElement("a");a.href=href;document.body.appendChild(a);a.click();a.remove();}
+function validEmail(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v||"");}
+document.querySelectorAll("[data-sv-guest]").forEach(function(b){b.addEventListener("click",function(){
+  toast("Guest mode — full studio, no account needed.");if(window.__bdShow)window.__bdShow("studio");});});
+
+/* ---- auth forms ---- */
+var loginForm=$("sv-login-form");
+if(loginForm)loginForm.addEventListener("submit",function(e){e.preventDefault();
+  var email=$("sv-login-email").value.trim(),pass=$("sv-login-pass").value,msg=$("sv-login-msg");
+  if(!validEmail(email))return showMsg(msg,"Enter a valid email address.");
+  if(!pass)return showMsg(msg,"Enter your password.");
+  if(!dbConfigured)return showMsg(msg,"Database not connected yet — local mode, so sign-in cannot complete. Continue as guest (full studio) or create a local profile; your work is not lost.");
+  loadSupabase().then(function(sb){return sb.auth.signInWithPassword({email:email,password:pass});})
+   .then(function(r){if(r.error)showMsg(msg,r.error.message);else{showMsg(msg,"Signed in. Welcome back!",true);toast("Signed in to Sayvumi.");gotoPage("profile");}})
+   .catch(function(err){showMsg(msg,"Sign-in failed: "+err.message);});});
+var googleBtn=$("sv-login-google");
+if(googleBtn)googleBtn.addEventListener("click",function(){
+  if(!dbConfigured){showMsg($("sv-login-msg"),"Google sign-in activates when the free database is connected. Guest mode works right now.");return;}
+  loadSupabase().then(function(sb){return sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:"https://sayvumi.cyou/"}});})
+   .catch(function(err){showMsg($("sv-login-msg"),"Google sign-in failed: "+err.message);});});
+var signupForm=$("sv-signup-form");
+if(signupForm)signupForm.addEventListener("submit",function(e){e.preventDefault();
+  var name=$("sv-signup-name").value.trim(),email=$("sv-signup-email").value.trim(),
+      p1=$("sv-signup-pass").value,p2=$("sv-signup-pass2").value,msg=$("sv-signup-msg");
+  if(!name)return showMsg(msg,"Enter your name.");
+  if(!validEmail(email))return showMsg(msg,"Enter a valid email address.");
+  if(p1.length<8)return showMsg(msg,"Password must be at least 8 characters.");
+  if(p1!==p2)return showMsg(msg,"Passwords do not match.");
+  if(!$("sv-signup-agree").checked)return showMsg(msg,"Please agree to the Terms and Privacy Policy.");
+  kvSet("profile",{name:name,email:email,lang:"Hindi",created:new Date().toISOString()}).then(function(){
+    if(!dbConfigured){showMsg(msg,"Local profile created on this device. Cloud account + verification email activate when the database is connected — password was not stored locally.",true);
+      toast("Welcome to Sayvumi, "+name+".");setTimeout(function(){gotoPage("verify");var ve=$("sv-verify-email");if(ve)ve.value=email;},900);return;}
+    loadSupabase().then(function(sb){return sb.auth.signUp({email:email,password:p1,options:{data:{name:name}}});})
+     .then(function(r){if(r.error)showMsg(msg,r.error.message);
+       else{showMsg(msg,"Account created — check your email to verify.",true);gotoPage("verify");}})
+     .catch(function(err){showMsg(msg,"Sign-up failed: "+err.message);});});});
+var forgotForm=$("sv-forgot-form");
+if(forgotForm)forgotForm.addEventListener("submit",function(e){e.preventDefault();
+  var email=$("sv-forgot-email").value.trim(),msg=$("sv-forgot-msg");
+  if(!validEmail(email))return showMsg(msg,"Enter a valid email address.");
+  if(!dbConfigured)return showMsg(msg,"Database not connected yet — reset emails start when it is connected. Guest mode needs no password; your local work is safe.");
+  loadSupabase().then(function(sb){return sb.auth.resetPasswordForEmail(email,{redirectTo:"https://sayvumi.cyou/#login"});})
+   .then(function(r){showMsg(msg,r.error?r.error.message:"Reset link sent — check your inbox.",!r.error);})
+   .catch(function(err){showMsg(msg,"Failed: "+err.message);});});
+var verifyForm=$("sv-verify-form");
+if(verifyForm)verifyForm.addEventListener("submit",function(e){e.preventDefault();
+  var email=$("sv-verify-email").value.trim(),code=$("sv-verify-code").value.trim(),msg=$("sv-verify-msg");
+  if(!validEmail(email))return showMsg(msg,"Enter a valid email address.");
+  if(!dbConfigured)return showMsg(msg,"Local mode: no verification needed yet — your profile already works on this device. Email verification activates with the database.",true);
+  if(!/^\d{6}$/.test(code))return showMsg(msg,"Enter the 6-digit code from your email.");
+  loadSupabase().then(function(sb){return sb.auth.verifyOtp({email:email,token:code,type:"signup"});})
+   .then(function(r){if(r.error)showMsg(msg,r.error.message);else{showMsg(msg,"Email verified. Welcome!",true);gotoPage("profile");}})
+   .catch(function(err){showMsg(msg,"Verification failed: "+err.message);});});
+var resend=$("sv-verify-resend");
+if(resend)resend.addEventListener("click",function(){
+  var email=$("sv-verify-email").value.trim(),msg=$("sv-verify-msg");
+  if(!validEmail(email))return showMsg(msg,"Enter your email first.");
+  if(!dbConfigured)return showMsg(msg,"Local mode — verification emails start when the database is connected.");
+  loadSupabase().then(function(sb){return sb.auth.resend({type:"signup",email:email});})
+   .then(function(r){showMsg(msg,r.error?r.error.message:"Verification email resent.",!r.error);})
+   .catch(function(err){showMsg(msg,"Failed: "+err.message);});});
+
+/* ---- invite ---- */
+function copyText(text,done){if(navigator.clipboard&&navigator.clipboard.writeText){
+  navigator.clipboard.writeText(text).then(done).catch(function(){fallback();});}else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");}catch(e){}ta.remove();done();}}
+var invCopy=$("sv-invite-copy");
+if(invCopy)invCopy.addEventListener("click",function(){
+  copyText($("sv-invite-link").value,function(){$("sv-invite-status").textContent="Invite link copied — share it anywhere.";toast("Invite link copied.");});});
+var invShare=$("sv-invite-share");
+if(invShare)invShare.addEventListener("click",function(){
+  var data={title:"Sayvumi",text:$("sv-invite-msg").value,url:"https://sayvumi.cyou/"};
+  if(navigator.share){navigator.share(data).catch(function(){});}
+  else copyText(data.text,function(){$("sv-invite-status").textContent="Share sheet not available here — message copied instead.";});});
+
+/* ---- profile ---- */
+function renderProfile(){kvGet("profile").then(function(p){
+  p=p||{};$("sv-profile-name").value=p.name||"";$("sv-profile-email").value=p.email||"";
+  if(p.lang)$("sv-profile-lang").value=p.lang;
+  $("sv-profile-name-view").textContent=p.name||"Guest";
+  $("sv-profile-email-view").textContent=p.email||"Local mode — no account connected yet";
+  $("sv-profile-avatar").textContent=(p.name||"G").trim().charAt(0).toUpperCase()||"G";
+  $("sv-profile-mode").textContent=dbConfigured?"Cloud account":"Local mode";});}
+var profileForm=$("sv-profile-form");
+if(profileForm)profileForm.addEventListener("submit",function(e){e.preventDefault();
+  var name=$("sv-profile-name").value.trim(),email=$("sv-profile-email").value.trim(),msg=$("sv-profile-msg");
+  if(email&&!validEmail(email))return showMsg(msg,"Enter a valid email address.");
+  kvSet("profile",{name:name,email:email,lang:$("sv-profile-lang").value,updated:new Date().toISOString()})
+   .then(function(){showMsg(msg,"Profile saved on this device.",true);renderProfile();toast("Profile saved.");});});
+var signout=$("sv-profile-signout");
+if(signout)signout.addEventListener("click",function(){
+  if(dbConfigured){loadSupabase().then(function(sb){return sb.auth.signOut();}).catch(function(){});}
+  toast("Signed out locally. Guest studio remains fully available.");gotoPage("login");});
+
+/* ---- projects (device list from dashboard cards + local note) ---- */
+function renderProjects(){var box=$("sv-projects-list");if(!box)return;
+  var cards=document.querySelectorAll("#projects-list .project-card .font-title");
+  if(!cards.length){box.innerHTML='<p class="sv-p">No projects yet — open the studio and import your first video.</p>';return;}
+  box.innerHTML=Array.from(cards).map(function(c){
+    return '<div class="sv-row"><div><h3 class="sv-h3">'+esc(c.textContent.trim())+'</h3><p class="sv-p">Stored on this device</p></div>'+
+    '<a class="sv-btn2" href="#studio" data-goto="studio">Open</a></div>';}).join("");}
+
+/* ---- support tickets + report ---- */
+function saveTicket(t){return kvGet("tickets").then(function(list){list=list||[];list.unshift(t);return kvSet("tickets",list);});}
+function renderTickets(){var box=$("sv-tickets-list");if(!box)return;
+  kvGet("tickets").then(function(list){list=list||[];
+    if(!list.length){box.innerHTML='<p class="sv-p">No tickets yet on this device.</p>';return;}
+    box.innerHTML=list.map(function(t,i){return '<div class="sv-row"><div><h3 class="sv-h3">'+esc(t.topic)+'</h3><p class="sv-p">'+
+      esc(t.message.slice(0,140))+'</p><p class="sv-p" style="font-size:12.5px">'+esc(new Date(t.at).toLocaleString())+" · "+esc(t.email)+'</p></div>'+
+      '<button type="button" class="sv-btn2" data-ticket-del="'+i+'">Delete</button></div>';}).join("");
+    box.querySelectorAll("[data-ticket-del]").forEach(function(b){b.addEventListener("click",function(){
+      kvGet("tickets").then(function(l){l.splice(Number(b.getAttribute("data-ticket-del")),1);
+        kvSet("tickets",l).then(renderTickets);});});});});}
+var supportForm=$("sv-support-form");
+if(supportForm)supportForm.addEventListener("submit",function(e){e.preventDefault();
+  var name=$("sv-support-name").value.trim(),email=$("sv-support-email").value.trim(),
+      topic=$("sv-support-topic").value,message=$("sv-support-msg").value.trim(),st=$("sv-support-status");
+  if(!validEmail(email))return showMsg(st,"Enter a valid email so we can reply.");
+  if(message.length<5)return showMsg(st,"Please write a short message.");
+  saveTicket({name:name,email:email,topic:topic,message:message,at:new Date().toISOString()}).then(function(){
+    showMsg(st,"Ticket saved on this device. Your email app is opening with the message addressed to support — press send there to deliver it.",true);
+    renderTickets();
+    openMail("mailto:shivgarg597@gmail.com?subject="+encodeURIComponent("Sayvumi support: "+topic)+
+      "&body="+encodeURIComponent(message+"\n\n— "+(name||"Sayvumi user")+" ("+email+")"));});});
+var reportForm=$("sv-report-form");
+if(reportForm)reportForm.addEventListener("submit",function(e){e.preventDefault();
+  var type=$("sv-report-type").value,link=$("sv-report-link").value.trim(),
+      email=$("sv-report-email").value.trim(),message=$("sv-report-msg").value.trim(),st=$("sv-report-status");
+  if(!validEmail(email))return showMsg(st,"Enter a valid email so we can follow up.");
+  if(message.length<5)return showMsg(st,"Please add a few details.");
+  saveTicket({name:"",email:email,topic:"Report: "+type,message:message+(link?"\nLink: "+link:""),at:new Date().toISOString()}).then(function(){
+    showMsg(st,"Report saved. Your email app is opening — press send to deliver it. Voice-misuse and child-safety reports are priority.",true);
+    openMail("mailto:shivgarg597@gmail.com?subject="+encodeURIComponent("Sayvumi report: "+type)+
+      "&body="+encodeURIComponent(message+"\nLink: "+link+"\nReporter: "+email));});});
+
+/* ---- data export / delete ---- */
+var exportBtn=$("sv-data-export");
+if(exportBtn)exportBtn.addEventListener("click",function(){
+  kvAll().then(function(all){
+    var blob=new Blob([JSON.stringify({exportedAt:new Date().toISOString(),app:"Sayvumi",data:all},null,2)],{type:"application/json"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="sayvumi-my-data.json";
+    document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+    showMsg($("sv-data-msg"),"Your data JSON downloaded.",true);});});
+var delBtn=$("sv-data-delete");
+if(delBtn)delBtn.addEventListener("click",function(){$("sv-data-confirm").hidden=false;$("sv-data-confirm-input").focus();});
+var cancelBtn=$("sv-data-cancel-btn");
+if(cancelBtn)cancelBtn.addEventListener("click",function(){$("sv-data-confirm").hidden=true;});
+var confirmBtn=$("sv-data-confirm-btn");
+if(confirmBtn)confirmBtn.addEventListener("click",function(){
+  if($("sv-data-confirm-input").value.trim()!=="DELETE")
+    return showMsg($("sv-data-msg"),"Type DELETE exactly to confirm.");
+  Promise.all(["profile","tickets","notifications","cookie-consent","maintenance"].map(kvDel)).then(function(){
+    $("sv-data-confirm").hidden=true;
+    showMsg($("sv-data-msg"),"Local data deleted from this device. Guest studio still works.",true);
+    toast("Local data deleted.");});});
+
+/* ---- security settings / 2FA / notifications ---- */
+var passForm=$("sv-pass-form");
+if(passForm)passForm.addEventListener("submit",function(e){e.preventDefault();
+  var msg=$("sv-pass-msg");
+  if($("sv-pass-new").value.length<8)return showMsg(msg,"New password must be at least 8 characters.");
+  if(!dbConfigured)return showMsg(msg,"Local mode has no cloud password to change. Password change activates with your account.");
+  loadSupabase().then(function(sb){return sb.auth.updateUser({password:$("sv-pass-new").value});})
+   .then(function(r){showMsg(msg,r.error?r.error.message:"Password changed.",!r.error);})
+   .catch(function(err){showMsg(msg,"Failed: "+err.message);});});
+var twofa=$("sv-2fa-toggle");
+if(twofa)twofa.addEventListener("change",function(){
+  var msg=$("sv-2fa-msg");
+  if(!dbConfigured){twofa.checked=false;
+    showMsg(msg,"2FA setup (QR code + code confirmation) activates when accounts go live. Nothing was enabled — no fake security.");return;}
+  showMsg(msg,twofa.checked?"Follow the authenticator steps to finish enabling 2FA.":"2FA turned off for this account.",true);});
+var sessBtn=$("sv-sessions-btn");
+if(sessBtn)sessBtn.addEventListener("click",function(){
+  if(!dbConfigured)return showMsg($("sv-sessions-msg"),"Only this local guest session exists. Cloud sessions appear here once connected.",true);
+  loadSupabase().then(function(sb){return sb.auth.signOut({scope:"global"});})
+   .then(function(){showMsg($("sv-sessions-msg"),"Signed out everywhere.",true);})
+   .catch(function(err){showMsg($("sv-sessions-msg"),"Failed: "+err.message);});});
+document.querySelectorAll("[data-notif]").forEach(function(t){
+  kvGet("notifications").then(function(n){if(n&&typeof n[t.getAttribute("data-notif")]==="boolean")t.checked=n[t.getAttribute("data-notif")];});
+  t.addEventListener("change",function(){
+    kvGet("notifications").then(function(n){n=n||{};n[t.getAttribute("data-notif")]=t.checked;
+      kvSet("notifications",n).then(function(){showMsg($("sv-notif-msg"),"Notification preference saved.",true);});});});});
+
+/* ---- voices preview (device speech) ---- */
+var playBtn=$("sv-voice-play");
+if(playBtn)playBtn.addEventListener("click",function(){
+  var st=$("sv-voice-status"),text=$("sv-voice-sample").value.trim();
+  if(!("speechSynthesis" in window)){st.textContent="Speech preview is not available in this browser — generate a real take in the Studio.";return;}
+  window.speechSynthesis.cancel();
+  var u=new SpeechSynthesisUtterance(text);u.lang=/[\u0900-\u097F]/.test(text)?"hi-IN":"en-IN";
+  u.onend=function(){st.textContent="Preview finished. Studio voices are generated per segment with regenerate-take control.";};
+  st.textContent="Playing device-voice preview…";window.speechSynthesis.speak(u);});
+var stopBtn=$("sv-voice-stop");
+if(stopBtn)stopBtn.addEventListener("click",function(){if("speechSynthesis" in window)window.speechSynthesis.cancel();
+  $("sv-voice-status").textContent="Preview stopped.";});
+
+/* ---- press copy ---- */
+var pressBtn=$("sv-press-copy");
+if(pressBtn)pressBtn.addEventListener("click",function(){
+  copyText("Sayvumi — Say it once. Hear it in every language. Free, local-first AI localization studio (dubbing, subtitles, voice, transcription), Hindi/Hinglish priority, 52 languages, 47 voices, no paid APIs, no mandatory registration. Home: https://sayvumi.cyou/ Contact: shivgarg597@gmail.com",
+   function(){$("sv-press-status").textContent="Press summary copied.";});});
+
+/* ---- cookie consent banner ---- */
+function renderCookieState(){var el=$("sv-cookie-state");if(!el)return;
+  kvGet("cookie-consent").then(function(v){
+    el.textContent=v?("Your saved choice: "+v+". You can change it below any time.")
+                    :"No choice saved yet — the banner will ask on this device.";});}
+function setConsent(v){kvSet("cookie-consent",v).then(function(){
+  var b=$("sv-cookie-banner");if(b)b.remove();renderCookieState();
+  toast(v==="none"?"Storage rejected — studio still works as guest.":"Cookie choice saved: "+v+".");});}
+document.querySelectorAll("[data-cookie-choice]").forEach(function(b){
+  b.addEventListener("click",function(){setConsent(b.getAttribute("data-cookie-choice"));});});
+kvGet("cookie-consent").then(function(v){if(v)return;
+  var bar=document.createElement("div");bar.id="sv-cookie-banner";bar.setAttribute("role","dialog");
+  bar.setAttribute("aria-label","Cookie consent");
+  bar.setAttribute("style","position:fixed;left:12px;right:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:70;max-width:760px;margin:0 auto;background:#251C33;color:#fff;border-radius:16px;padding:18px 20px;box-shadow:0 12px 40px rgba(37,28,51,.35)");
+  bar.innerHTML='<p style="font-size:14px;line-height:1.6;margin:0 0 12px"><b>Cookies &amp; storage:</b> Sayvumi uses no ad trackers and no paid analytics — only functional storage on your device for settings you save. <a href="#cookies" data-goto="cookies" style="color:#E8DDFF;text-decoration:underline">Cookie Policy</a></p>'+
+   '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+   '<button type="button" data-consent="all" style="padding:10px 18px;border-radius:999px;background:#E8DDFF;color:#3E2282;font-weight:700;border:none;cursor:pointer;min-height:44px">Accept functional</button>'+
+   '<button type="button" data-consent="essential" style="padding:10px 18px;border-radius:999px;background:transparent;color:#fff;font-weight:600;border:1px solid #948E9D;cursor:pointer;min-height:44px">Essential only</button>'+
+   '<button type="button" data-consent="none" style="padding:10px 18px;border-radius:999px;background:transparent;color:#fff;font-weight:600;border:1px solid #948E9D;cursor:pointer;min-height:44px">Reject all</button></div>';
+  document.body.appendChild(bar);
+  bar.querySelectorAll("[data-consent]").forEach(function(b){
+    b.addEventListener("click",function(){setConsent(b.getAttribute("data-consent"));});});});
+
+/* ---- maintenance preview ---- */
+var maint=$("sv-maintenance-toggle");
+if(maint){kvGet("maintenance").then(function(v){maint.checked=!!v;});
+  maint.addEventListener("change",function(){
+    kvSet("maintenance",maint.checked).then(function(){
+      if(maint.checked)gotoPage("maintenance");
+      else toast("Maintenance preview off.");});});}
+var maintExit=$("sv-maintenance-exit");
+if(maintExit)maintExit.addEventListener("click",function(){
+  kvSet("maintenance",false).then(function(){if(maint)maint.checked=false;gotoPage("profile");});});
+
+/* ---- initial route for new pages ---- */
+var h=(location.hash||"").slice(1);
+if(PAGES[h])gotoPage(h);
+else if(h&&h!=="dashboard"&&h!=="studio"&&h!=="export"&&!document.getElementById(h))gotoPage("notfound");
+})();
+</script>
 </body></html>
