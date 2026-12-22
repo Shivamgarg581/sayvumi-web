@@ -5811,16 +5811,21 @@ async function mdxAcceptBytes(buf,source){
   }catch(e){/* cache is best-effort */}
 }
 async function mdxInstall(){
-  if(MDX.bytes){log("MDX-Net model already installed in this tab.","ok");return;}
+  if(MDX.bytes){log("MDX-Net model already installed in this tab.","ok");
+    if(window.__bdToast)window.__bdToast("MDX-Net already installed in this tab.");return;}
   if(!$("mdxAck")||!$("mdxAck").checked){
     log("Tick the licence acknowledgement first: UVR code is MIT, but the Voc_FT weights carry no explicit licence file upstream — resolve before commercial bundling (BandIt v2 CC BY-SA is the explicit-licence alternative).","err");
+    if(window.__bdToast)window.__bdToast("Tick the licence acknowledgement first, then tap Install MDX-Net again.");
+    var ack=$("mdxAck");if(ack)ack.focus();
     return;
   }
+  if(window.__bdToast)window.__bdToast("Installing MDX-Net (66.8 MB) — progress shows in the mixer; any network error will show here.");
   try{
     if(window.caches){
       var cache=await caches.open("bolduniya-models-v1");
       var hit=await cache.match(MDX_URL);
-      if(hit){mdxStatus("Loading MDX-Net from browser cache…","loading");await mdxAcceptBytes(await hit.arrayBuffer(),"browser cache");return;}
+      if(hit){mdxStatus("Loading MDX-Net from browser cache…","loading");await mdxAcceptBytes(await hit.arrayBuffer(),"browser cache");
+        if(window.__bdToast)window.__bdToast("MDX-Net ready (loaded from browser cache).");return;}
     }
   }catch(e){/* fall through to download */}
   jobStart("Downloading MDX-Net Voc_FT (66.8 MB)",100);
@@ -5841,9 +5846,11 @@ async function mdxInstall(){
     chunks.forEach(function(c){buf.set(c,off);off+=c.length;});
     progress(null);jobEnd();
     await mdxAcceptBytes(buf.buffer,"UVR model release");
+    if(window.__bdToast)window.__bdToast("MDX-Net installed and verified — Run AI separation is ready.");
   }catch(e){
     progress(null);jobEnd();
     mdxStatus("Download failed — pick the .onnx file manually below","err");
+    if(window.__bdToast)window.__bdToast("MDX-Net download failed ("+e.message+"). Check connection, or use Pick model file with UVR-MDX-NET-Voc_FT.onnx — no separation output was faked.");
     log("MDX-Net download failed ("+e.message+"). GitHub release downloads can be blocked by CORS in some browsers. Use “Pick model file” with UVR-MDX-NET-Voc_FT.onnx (66,762,490 bytes) — Sayvumi verifies its SHA-256 before running anything. No separation output was faked.","err");
   }
 }
@@ -6258,9 +6265,15 @@ function renderModelPanel(){
   }).join("")+'<p class="sub" id="storageInfo"></p>';
   el.querySelectorAll("[data-model]").forEach(function(btn){
     btn.addEventListener("click",async function(){
-      btn.disabled=true;
-      try{await modelRows()[+btn.getAttribute("data-model")].action();}
-      catch(e){log("Model load failed: "+e.message,"err");}
+      var idx=+btn.getAttribute("data-model"),row=modelRows()[idx];
+      btn.disabled=true;btn.textContent="Loading…";
+      if(window.__bdToast)window.__bdToast("Loading "+row.name+" — first load downloads the free model once. Progress or any error will show here.");
+      try{await row.action();
+        var after=modelRows()[idx];
+        if(window.__bdToast)window.__bdToast(after&&after.ready?row.name+" ready."
+          :row.name+" not loaded yet — follow the guidance on this panel (licence acknowledgement / connection), then tap Install / load to retry.");}
+      catch(e){log("Model load failed: "+e.message,"err");
+        if(window.__bdToast)window.__bdToast("Model load failed: "+e.message+" — check your connection and tap Install / load to retry. Nothing was faked.");}
       btn.disabled=false;renderModelPanel();
     });
   });
@@ -8261,6 +8274,7 @@ document.addEventListener("click",function(e){
     var kind=b.getAttribute("data-kind"),name=b.getAttribute("data-name"),target=b.getAttribute("data-bd-tool");
     if(kind==="gpu")say("bdToolOut","<b>"+esc(name)+" — Windows GPU engine.</b> Full power (long videos, cloning, separation) runs on your RTX-class laptop with the local engine; nothing here pretends the browser does it. Opening the closest working panel so you can start today…");
     else say("bdToolOut","<b>"+esc(name)+" — browser ready.</b> Opening the working panel…");
+    if(window.__bdToast)window.__bdToast(name+(kind==="gpu"?" — Windows GPU engine; opening the closest working panel.":" — browser ready; opening the working panel."));
     gotoId(target,target==="bdPaste"?"bdPaste":null);return;}
   if(b.hasAttribute("data-bd-preset")){
     var p=PRESET15[+b.getAttribute("data-bd-preset")];
@@ -8336,11 +8350,17 @@ var TITLES={dashboard:"Dashboard — Sayvumi Studio",
   export:"Export Center — Sayvumi Studio",
   legacy:"Full Studio — Sayvumi Studio"};
 var current="dashboard";
-function show(name,anchor,focusId){
+function show(name,anchor,focusId,opts){
   document.querySelectorAll(".bd-screen").forEach(function(s){
     s.hidden=s.getAttribute("data-screen")!==name;});
   current=name;document.title=TITLES[name]||TITLES.dashboard;
-  try{history.replaceState(null,"","#"+(anchor||name));}catch(e){}
+  var target=anchor||name;
+  try{
+    if(opts&&opts.fromHistory){/* Back/Forward already set the URL */}
+    else if(opts&&opts.replace)history.replaceState({svRoute:target},"","#"+target);
+    else if(location.hash!=="#"+target)history.pushState({svRoute:target},"","#"+target);
+    else history.replaceState({svRoute:target},"","#"+target);
+  }catch(e){}
   if(anchor){var el=$(anchor);
     if(el){el.scrollIntoView({block:"start"});
       if(focusId)setTimeout(function(){var f=$(focusId);if(f)f.focus();},350);
@@ -8348,11 +8368,12 @@ function show(name,anchor,focusId){
   window.scrollTo(0,0);
 }
 window.__bdShow=show;
-window.__bdShowLegacy=function(id,focusId){
-  if(id==="dubbingStudio")return show("studio");
-  if(id==="exportCenter")return show("export");
-  if(id==="dashboardHub")return show("dashboard");
-  show("legacy",id,focusId);};
+window.__bdCurrent=function(){return current;};
+window.__bdShowLegacy=function(id,focusId,opts){
+  if(id==="dubbingStudio")return show("studio",null,null,opts);
+  if(id==="exportCenter")return show("export",null,null,opts);
+  if(id==="dashboardHub")return show("dashboard",null,null,opts);
+  show("legacy",id,focusId,opts);};
 /* toast (owner design tokens) */
 var toastTimer=null;
 function toast(msg){
@@ -8364,6 +8385,7 @@ function toast(msg){
   toastTimer=setTimeout(function(){t.classList.add("hidden");
     if(nt)nt.classList.add("hidden");},6500);}
 $("bd-toast").addEventListener("click",function(){$("bd-toast").classList.add("hidden");});
+window.__bdToast=toast;
 function segs(){return (typeof S!=="undefined"&&S.segments)||[];}
 function voiced(){return segs().filter(function(s){return s.voice;}).length;}
 /* navigation */
@@ -8379,8 +8401,8 @@ document.addEventListener("click",function(e){
       if(id==="exportCenter")return show("export");
       if(id==="dashboardHub")return show("dashboard");
       var scr=el.closest(".bd-screen");
-      if(scr&&scr.hidden)show("legacy",id);
-      else{try{history.replaceState(null,"","#"+id);}catch(err){}
+      if(scr&&scr.hidden)show(scr.getAttribute("data-screen")==="site"?"site":"legacy",id);
+      else{try{if(location.hash!=="#"+id)history.pushState({svRoute:id},"","#"+id);}catch(err){}
         el.scrollIntoView({behavior:"smooth",block:"start"});}}}
 });
 /* RTL + mobile nav on every screen (owner behaviour, per-screen ids) */
@@ -8737,12 +8759,16 @@ document.addEventListener("click",function(e){
     toast(msg);exportBanner(msg);return;}
   if(act.indexOf("take-")===0||act.indexOf("style-")===0)return; /* handled above */
 });
-/* initial route */
+/* initial route — site pages + unknown hashes are routed by the site
+   script below; never overwrite their hash here (deep links). */
 var h=(location.hash||"").slice(1);
-if(h==="studio"||h==="export"||h==="dashboard")show(h);
-else if(h&&$(h)&&$(h).closest(".bd-screen")&&$(h).closest(".bd-screen").getAttribute("data-screen")==="legacy")
-  show("legacy",h);
-else show("dashboard");
+if(h==="studio"||h==="export"||h==="dashboard")show(h,null,null,{replace:true});
+else if(h&&$("page-"+h)){/* site page: site router shows it */}
+else if(h&&$(h)&&$(h).closest(".bd-screen")){
+  var scrName=$(h).closest(".bd-screen").getAttribute("data-screen");
+  show(scrName,h,null,{replace:true});}
+else if(h){/* unknown hash: site router shows the 404 page */}
+else show("dashboard",null,null,{replace:true});
 })();
 </script>
 
@@ -8803,11 +8829,11 @@ var TITLES={};NAV.forEach(function(g){g[1].forEach(function(p){TITLES[p[0]]=p[1]
 TITLES.notfound="Page not found — Sayvumi";TITLES.maintenance="Maintenance — Sayvumi";
 var PAGES={};document.querySelectorAll(".sv-page").forEach(function(s){PAGES[s.id.replace("page-","")]=s;});
 var currentPage=null;
-function gotoPage(name){
+function gotoPage(name,opts){
   if(!PAGES[name])name="notfound";
   Object.keys(PAGES).forEach(function(k){PAGES[k].hidden=k!==name;});
   currentPage=name;
-  if(window.__bdShow)window.__bdShow("site",name);
+  if(window.__bdShow)window.__bdShow("site",name,null,opts);
   document.title=TITLES[name]||"Sayvumi";
   document.querySelectorAll("#sv-sidenav .sv-navlink").forEach(function(a){
     a.classList.toggle("on",a.getAttribute("data-goto")===name);});
@@ -8924,10 +8950,11 @@ if(signupForm)signupForm.addEventListener("submit",function(e){e.preventDefault(
   if(!$("sv-signup-agree").checked)return showMsg(msg,"Please agree to the Terms and Privacy Policy.");
   kvSet("profile",{name:name,email:email,lang:"Hindi",created:new Date().toISOString()}).then(function(){
     if(!dbConfigured){showMsg(msg,"Local profile created on this device. Cloud account + verification email activate when the database is connected — password was not stored locally.",true);
-      toast("Welcome to Sayvumi, "+name+".");setTimeout(function(){gotoPage("verify");var ve=$("sv-verify-email");if(ve)ve.value=email;},900);return;}
+      toast("Welcome to Sayvumi, "+name+".");setTimeout(function(){gotoPage("verify");var ve=$("sv-verify-email");if(ve)ve.value=email;
+        showMsg($("sv-verify-msg"),"Local profile created for "+email+". No verification needed in local mode — email verification activates when the database is connected.",true);},500);return;}
     loadSupabase().then(function(sb){return sb.auth.signUp({email:email,password:p1,options:{data:{name:name}}});})
      .then(function(r){if(r.error)showMsg(msg,r.error.message);
-       else{showMsg(msg,"Account created — check your email to verify.",true);gotoPage("verify");}})
+       else{showMsg(msg,"Account created — check your email to verify.",true);gotoPage("verify");var ve2=$("sv-verify-email");if(ve2)ve2.value=email;}})
      .catch(function(err){showMsg(msg,"Sign-up failed: "+err.message);});});});
 var forgotForm=$("sv-forgot-form");
 if(forgotForm)forgotForm.addEventListener("submit",function(e){e.preventDefault();
@@ -9130,10 +9157,39 @@ var maintExit=$("sv-maintenance-exit");
 if(maintExit)maintExit.addEventListener("click",function(){
   kvSet("maintenance",false).then(function(){if(maint)maint.checked=false;gotoPage("profile");});});
 
-/* ---- initial route for new pages ---- */
-var h=(location.hash||"").slice(1);
-if(PAGES[h])gotoPage(h);
-else if(h&&h!=="dashboard"&&h!=="studio"&&h!=="export"&&!document.getElementById(h))gotoPage("notfound");
+/* ---- router: deep links, Back/Forward, unknown hash -> 404 ---- */
+function screenVisible(name){var s=document.querySelector('[data-screen="'+name+'"]');
+  return !!(s&&!s.hidden);}
+function routeFromHash(fromHistory){
+  var h=(location.hash||"").slice(1);
+  try{h=decodeURIComponent(h);}catch(e){}
+  var histOpts=fromHistory?{fromHistory:true}:{replace:true};
+  if(!h||h==="dashboard"||h==="studio"||h==="export"){
+    var scr=h||"dashboard";
+    if(screenVisible(scr)&&h&&fromHistory)return;
+    if(window.__bdShow)window.__bdShow(scr,null,null,histOpts);
+    currentPage=null;return;}
+  if(PAGES[h]){
+    if(currentPage===h&&screenVisible("site"))return;
+    gotoPage(h,histOpts);return;}
+  var el=document.getElementById(h);
+  if(el){
+    var scrEl=el.closest?el.closest(".bd-screen"):null;
+    var scrName=scrEl?scrEl.getAttribute("data-screen"):null;
+    if(scrName==="legacy"&&window.__bdShowLegacy){
+      window.__bdShowLegacy(h,null,histOpts);currentPage=null;return;}
+    if(scrName){
+      if(window.__bdShow)window.__bdShow(scrName,h,null,histOpts);
+      if(scrName!=="site")currentPage=null;return;}
+    el.scrollIntoView({block:"start"});return;}
+  if(currentPage==="notfound"&&screenVisible("site")&&location.hash==="#notfound")return;
+  gotoPage("notfound",{replace:true});
+}
+window.addEventListener("hashchange",function(){routeFromHash(true);});
+window.addEventListener("popstate",function(){routeFromHash(true);});
+window.__svGotoPage=gotoPage;
+window.__svRoute=routeFromHash;
+routeFromHash(false);
 })();
 </script>
 </body></html>
